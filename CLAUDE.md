@@ -31,6 +31,8 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - Before a build starts: the architect merges the specification change, then starts an implementer session with a hand-off: the requirement IDs, the specification commit on the default branch, the checks to pass, and how to report.
 - The implementer reads the hand-off and the files it names, changes no specification file, and reports only to the architect.
 - When the implementer finds the specification wrong or silent: it stops and reports to the architect.
+- When the implementer reports: the architect reviews the work against the requirements and the test plan, and sends it back when it fails.
+- After that review passes: the architect marks the step done and reports the result. The author's review of a step is optional.
 - When the platform gives only one session: merge the specification change in its own pull request before the first code change.
 - When the author gives a correction, an addition or a change: as architect, find why the specification missed it, then change the specification: the brief, a requirement, the system design, the test plan or ROADMAP.md.
 - Then, as implementer: change code and documents only from the changed specification, and search for the fact it states, not for the author's words.
