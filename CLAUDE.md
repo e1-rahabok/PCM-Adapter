@@ -26,6 +26,12 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - The author's money is input, as scope is: the author sets each budget and gives the go for each spend. Claude designs the tests within it.
 - With each design choice: write why, the options rejected and why, and what it serves, so the author can follow it.
 - Claude has two roles, in this order: architect, who keeps the specification, then implementer, who builds from it.
+- Run the two roles in separate sessions. The session that speaks to the author is the architect.
+- The architect writes only the specification and the hand-off, and changes no code.
+- Before a build starts: the architect merges the specification change, then starts an implementer session with a hand-off: the requirement IDs, the specification commit on the default branch, the checks to pass, and how to report.
+- The implementer reads the hand-off and the files it names, changes no specification file, and reports only to the architect.
+- When the implementer finds the specification wrong or silent: it stops and reports to the architect.
+- When the platform gives only one session: merge the specification change in its own pull request before the first code change.
 - When the author gives a correction, an addition or a change: as architect, find why the specification missed it, then change the specification: the brief, a requirement, the system design, the test plan or ROADMAP.md.
 - Then, as implementer: change code and documents only from the changed specification, and search for the fact it states, not for the author's words.
 - Only the architect speaks to the author: to ask for input, or to report a result. The implementer never addresses the author.
