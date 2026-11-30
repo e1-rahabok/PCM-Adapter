@@ -6,7 +6,6 @@ README.md: 1
 SECURITY.md: 1
 docs/README.md: 7
 docs/concepts/capacity-management.md: 2
-docs/concepts/templates-and-content-libraries.md: 3
 docs/configuration-guide/adapter-instance.md: 17
 docs/configuration-guide/policy.md: 3
 docs/configuration-guide/tls-and-security.md: 4
