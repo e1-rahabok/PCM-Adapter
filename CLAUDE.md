@@ -76,6 +76,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - Read ROADMAP.md, the files the request touches, and the CLAUDE.md of each repository it touches.
 - Before asking the author: search the brief, the requirements, the glossary and the author's recorded input, and quote what they say.
 - Decide what the code, the documents or knowledge of the field settle, and state the decision with its reason.
+- Review before you act. Before changing anything, review the item yourself against the sources. Name what you agree and disagree with, and what the author did not mention. Do not treat the author's notes as the review. Wait for the author's answer on any scope question.
 - Verify a claim from an audit, a review or another session against the files. Report a contradiction with both sources.
 - Before saying that work is built, merged or run, your own or another session's: read it on the default branch.
 
