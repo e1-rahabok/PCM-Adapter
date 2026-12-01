@@ -2,7 +2,7 @@
 
 The capacity model decides whether a vSphere cluster can take more VMs. The VCF vCommunity Adapter computes the running stage of the model for every cluster from live data, and publishes the decision as **Close for Business**.
 
-The model itself is Agent E2's knowledge: its planning and running stages, its measures and how they relate are in [Capacity management](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/capacity/README.md), [Capacity demand](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/capacity/demand.md), [Supply: total and usable capacity](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/capacity/supply.md) and [Can this cluster take more VMs?](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/decision-tree/can-cluster-take-more-vms.md). This page lists what the adapter publishes for it.
+The model itself is Agent E2's knowledge: its planning and running stages, its measures and how they relate are in [Capacity management](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/capacity/README.md), [Capacity demand](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/capacity/demand.md), [Supply: total and usable capacity](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/capacity/supply.md) and [Can this cluster take more VMs?](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/decision-tree/can-cluster-take-more-vms.md). This page lists what the adapter publishes for it.
 
 ## What the adapter publishes
 

@@ -1,6 +1,6 @@
 # Network Speed Degradation
 
-**Network Speed Degradation** shows whether the physical NICs of an ESXi host run at the speed they are configured for. Why a negotiated speed below the configured one matters: Agent E2's [ESXi configuration review](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/esxi/configuration/esxi-configuration-review.md), section Network connectivity.
+**Network Speed Degradation** shows whether the physical NICs of an ESXi host run at the speed they are configured for. Why a negotiated speed below the configured one matters: Agent E2's [ESXi configuration review](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/esxi/configuration/esxi-configuration-review.md), section Network connectivity.
 
 It replaces the "Network Speed Degradation" and "Total Network Speed Degradation" super metrics and fixes problems in their formulas. See [Changes from the super metrics](#changes-from-the-super-metrics).
 

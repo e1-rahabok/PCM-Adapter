@@ -2,7 +2,7 @@
 
 Each KPI of the VCF vCommunity Adapter (Performance, Consumption, Risk) is one 0 to 100 % number built from sub-metrics. Every sub-metric gets a color from its limits, and the adapter combines the colors as a **weighted average by color**, with the rules below.
 
-Why a weighted average, and the other ways to combine the colors that were compared (a weighted sum, the worst color, weights by rank), are Agent E2's knowledge: [Modelling a pillar into one number](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/concepts/modelling.md), section Three ways to combine the colours, and [KPI design](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/performance/performance-kpi-design.md), section Scoring. Each KPI's own page lists its sub-metrics and their limits, for example [Cluster Performance](../reference/metrics/cluster-performance.md).
+Why a weighted average, and the other ways to combine the colors that were compared (a weighted sum, the worst color, weights by rank), are Agent E2's knowledge: [Modelling a pillar into one number](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/modelling.md), section Three ways to combine the colours, and [KPI design](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/performance-kpi-design.md), section Scoring. Each KPI's own page lists its sub-metrics and their limits, for example [Cluster Performance](../reference/metrics/cluster-performance.md).
 
 A known effect of the weighted average: when a KPI is already bad, a sub-metric that gets worse can move it the wrong way. See [A worse sub-metric can lower Cluster Risk](../reference/metrics/cluster-risk.md#known-limitation-a-worse-sub-metric-can-lower-cluster-risk).
 
@@ -53,7 +53,7 @@ Some source tables give green as one value, such as "0 %", rather than a range. 
 
 ### Skip when green
 
-Some source tables mark a green range as "Excluded". While such a value is green, the sub-metric is left out of the KPI, as if it had no data. Once it leaves green, it counts like any other sub-metric. Why these sub-metrics are skipped: [Modelling a pillar into one number](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/concepts/modelling.md), section Rare and rarely-green metrics.
+Some source tables mark a green range as "Excluded". While such a value is green, the sub-metric is left out of the KPI, as if it had no data. Once it leaves green, it counts like any other sub-metric. Why these sub-metrics are skipped: [Modelling a pillar into one number](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/modelling.md), section Rare and rarely-green metrics.
 
 - Green means the value is at the best limit or better, or has not reached the green limit. The check uses the value, not the weight, because the weight changes smoothly.
 - If every sub-metric with data is skipped this way, the KPI is 100.

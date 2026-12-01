@@ -5,7 +5,7 @@ The **Periodic Cluster Check** sets **Close for Business** on every vSphere clus
 - **1, closed for business.** The cluster is full. Do not place new VMs on it.
 - **0, open.** The cluster can take new VMs.
 
-The decision uses the worst part of the last period of the three cluster KPIs, and closes only on values clearly inside the red or orange band: [Cluster Performance](cluster-performance.md), [Cluster Risk](cluster-risk.md) and [Cluster Consumption](cluster-consumption.md). See [The rule](#the-rule). What Close for Business means, and the reasons for its rule: Agent E2's [Close for Business](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/models/close-for-business.md).
+The decision uses the worst part of the last period of the three cluster KPIs, and closes only on values clearly inside the red or orange band: [Cluster Performance](cluster-performance.md), [Cluster Risk](cluster-risk.md) and [Cluster Consumption](cluster-consumption.md). See [The rule](#the-rule). What Close for Business means, and the reasons for its rule: Agent E2's [Close for Business](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/models/close-for-business.md).
 
 Code: [`Management Pack/app/metrics/cluster/periodic_cluster_check.py`](../../../Management%20Pack/app/metrics/cluster/periodic_cluster_check.py)
 
@@ -125,7 +125,7 @@ The inputs all come from VCF Operations: the 5-minute history of the three KPI s
 ## Design considerations
 
 - **Three KPIs on the same 0 to 100 scale.** Performance, Risk and Consumption use the same bands, so the rule reads the same colors for all three.
-- **The rule itself**, its closure levels inside the bands and its use of the worst end of the window, come from the capacity model: Agent E2's [Close for Business](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/models/close-for-business.md), sections Logic and The rule.
+- **The rule itself**, its closure levels inside the bands and its use of the worst end of the window, come from the capacity model: Agent E2's [Close for Business](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/models/close-for-business.md), sections Logic and The rule.
 - **The percentile is calculated in code.** VCF Operations roll-ups offer AVG, MAX, MIN and SUM, but no percentile. An estimate from Max and Avg is driven by the Max, so one spike in a quiet day would decide, and with a 0 or 1 result that is a wrong answer rather than a small error.
 - **Windows end at fixed times.** The end does not depend on when the calculation runs, so every cluster has the same window, even when it is calculated a few cycles later.
 - **No state is stored.** The timestamps of the published metrics show whether a cluster was calculated for the latest window. Nothing is kept in the adapter, so a restart of the VCF vCommunity Adapter loses nothing.

@@ -10,7 +10,7 @@ It is a row of [VM Performance](vm-performance.md) (**Memory Wait**), and the me
 
 Code: [`Management Pack/app/metrics/vm/memory_wait.py`](../../../Management%20Pack/app/metrics/vm/memory_wait.py)
 
-The Memory Contention counter does not count the time a vCPU waits for a page on the NVMe tier of a host with memory tiering. Why the adapter adds that wait, and how to read the sum: Agent E2's [VM Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/vm/vm-performance.md), section Memory Wait, and [Cluster Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/cluster-performance.md), section NVMe wait formula.
+The Memory Contention counter does not count the time a vCPU waits for a page on the NVMe tier of a host with memory tiering. Why the adapter adds that wait, and how to read the sum: Agent E2's [VM Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/vm/vm-performance.md), section Memory Wait, and [Cluster Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/cluster-performance.md), section NVMe wait formula.
 
 - The limits are those of Memory Contention.
 - On a host without memory tiering, the NVMe wait is 0 and Memory Wait equals Memory Contention.

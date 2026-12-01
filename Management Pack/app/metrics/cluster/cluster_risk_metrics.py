@@ -357,7 +357,7 @@ METRICS = [row.metric for row in ROWS]
 # Every row is published on the cluster, because none of them exists there as a stat already.
 PUBLISHED_METRICS = METRICS
 
-# The labels VCF Operations shows: the Agent E2 catalog names (knowledge/catalog/thresholds-risk.yaml, section model),
+# The labels VCF Operations shows: the Agent E2 catalog names (ai-knowledge/catalog/thresholds-risk.yaml, section model),
 # without the unit, which VCF Operations shows on its own. The keys stay the row names: renaming a key would start a
 # new metric and leave its history and the dashboards that read it behind.
 LABELS = {

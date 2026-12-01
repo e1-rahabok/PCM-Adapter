@@ -1,6 +1,6 @@
 # Cluster Consumption KPI
 
-**Cluster Consumption** is a 0 to 100 % value for a vSphere cluster: the utilization and saturation of the cluster as a whole, against its usable capacity. **Higher is worse: 0 is nothing consumed, 100 is fully consumed**, the same direction as [Cluster Risk](cluster-risk.md). What it means and how to read it: Agent E2's [Cluster Consumption (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/models/cluster-consumption.md).
+**Cluster Consumption** is a 0 to 100 % value for a vSphere cluster: the utilization and saturation of the cluster as a whole, against its usable capacity. **Higher is worse: 0 is nothing consumed, 100 is fully consumed**, the same direction as [Cluster Risk](cluster-risk.md). What it means and how to read it: Agent E2's [Cluster Consumption (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/models/cluster-consumption.md).
 
 - It is measured against usable capacity: Total − HA − Buffer.
 - It is cluster-wide. Every sub-metric adds up the hosts of the cluster, so a big host counts more than a small one. [Cluster Risk](cluster-risk.md) takes the worst host instead.
@@ -63,7 +63,7 @@ Memory Consumed divides by usable memory as vSphere counts it. Every other memor
 
 The MHz values are used only for the percentage. No step converts MHz to threads, so the result is exact only when all hosts are alike. See [Known limitations](#known-limitations).
 
-The adapter counts CPU capacity in threads; VCF Operations counts it in MHz. Why threads: Agent E2's [Cluster Consumption (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/models/cluster-consumption.md), section Sub-metrics.
+The adapter counts CPU capacity in threads; VCF Operations counts it in MHz. Why threads: Agent E2's [Cluster Consumption (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/models/cluster-consumption.md), section Sub-metrics.
 
 Each Usable Capacity is calculated once per cluster, and every row of that resource divides by it. It counts the running hosts that report the resource: CPU utilization for CPU, and DRAM and consumed memory for DRAM. The DRAM of tiered hosts counts those hosts that also have a tier and report its usage. A row adds up its own stat over the same hosts. If one of them does not report the stat, the row has no data for that cycle rather than a sum that misses a host.
 
@@ -105,7 +105,7 @@ Three rows read memory on a tiered host. Each GB is counted once in each view:
 | Memory Tiering Consumption | NVMe in use (the spill) | DRAM |
 
 - Memory Consumed is the raw vCenter metric, over both tiers. On a tiered cluster it can read green while DRAM is full, and it reads lower with a bigger tier for the same VMs.
-- How to read the three rows, and why Memory Tiering Consumption has the limits 15, 30, 45 and 60 against usable DRAM: Agent E2's [Cluster Consumption (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/models/cluster-consumption.md), section Interpretation.
+- How to read the three rows, and why Memory Tiering Consumption has the limits 15, 30, 45 and 60 against usable DRAM: Agent E2's [Cluster Consumption (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/models/cluster-consumption.md), section Interpretation.
 
 Cluster Consumption reuses the host stats that Cluster Risk reads for the same cluster in the same cycle. It adds two requests per cycle: one for the usable capacity of all clusters, and one for the NVMe tier of all hosts.
 
