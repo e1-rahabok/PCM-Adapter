@@ -53,9 +53,9 @@ Source: SCOPE-3 (the adapter's documentation points to the knowledge); [SCOPE-8]
 
 Test scenarios:
 - T-REPO-009a (anywhere, automated, in two parts of the adapter's link check, [check_links.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/check-docs/check_links.py), to extend; it holds no test of these links today): a function `find_knowledge_link_problems` reads Markdown text and returns each link to a file under agent-e2's `knowledge/` or `ai-knowledge/`, and each link to isvara.io whose address is not an article address. A unit test runs it on fixtures now: expect a knowledge link, the bare site and `/download` returned, and an article address and a link to another site not returned. The check does not run on the repository's pages before M7, because R-REPO-002 requires those pages to link the knowledge files until then.
-- T-REPO-009b (anywhere, automated, runs in M7 after the switch-over): the same function over the pages in scope returns nothing.
+- T-REPO-009b (anywhere, automated, runs in M7 after the switch-over): the same function over the pages in scope, with the allowlist below applied to README.md only, returns nothing. A fixture README with a bare-site link outside its allowed lines, or any page of `docs/` with a link to `/download`, returns it.
 
 Scope and terms of R-REPO-009:
 - The pages in scope are the Markdown files of `docs/`, README.md and CONTRIBUTING.md. The files of `spec/` are out of scope: they name the knowledge files as text, to say what the pages link.
 - An article address is `https://isvara.io/read/<book>/<page>`, with an optional `#<section>`, where the book and the page name a chapter page that isvara.io's chapter index lists.
-- The bare site and `/download` are links to isvara.io that are not articles. Each stays allowed in the README's presentation of the three parts and its download line, so the check lists them in an allowlist of exactly those two addresses.
+- The bare site and `/download` are links to isvara.io that are not articles. The function always returns them (T-REPO-009a). The repository run (T-REPO-009b) removes from its result only the links of README.md's presentation of the three parts and its download line, so the allowlist is these two addresses, in README.md, and nowhere else.
