@@ -76,7 +76,7 @@ def test_default_mode_never_refuses_the_connection():
 
 
 def test_SEC12_a_new_instance_is_offered_verified_tls_and_an_existing_one_keeps_its_mode():
-    """T-WS-037b, SEC-12: the definition's default is Enabled; an instance with no value still connects as before."""
+    """T-ADP-027a, R-ADP-027: the definition's default is Enabled; an instance with no value still connects as before."""
     from definition import get_adapter_definition
     found = []
 
