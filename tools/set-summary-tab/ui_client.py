@@ -195,7 +195,7 @@ class VCFOpsUIClient:
     def login(self) -> None:
         """Authenticate to the VCF Ops UI and capture the CSRF token.
 
-        Three-step flow documented in knowledge/context/api-surface/dashboard_delete_api.md:
+        Three-step flow:
         1. GET /ui/login.action?vcf=1, seeds JSESSIONID
         2. POST /ui/login.action (form creds), validates credentials
         3. GET /ui/index.action (no redirect), OPS_SESSION cookie with csrfToken
@@ -332,8 +332,7 @@ class VCFOpsUIClient:
     # ------------------------------------------------------------------
     # Summary-tab association (Manage Summary Dashboards)
     # ------------------------------------------------------------------
-    # All three calls are the undocumented Struts UI layer documented in
-    # knowledge/context/api-surface/summary_dashboard_assignment.md. No
+    # All three calls are the undocumented Struts UI layer. No
     # Suite API exists for any of them. They may change between releases.
     # Parameter names come from the disassembled DashboardAction: the
     # 2026-08-25 note in that file (confirmed live on 9.1 and 9.2 dailies)
@@ -385,8 +384,7 @@ class VCFOpsUIClient:
         returns afterwards.
 
         Two request forms exist (issue #260; bytecode and SPA read per
-        build, knowledge/context/api-surface/summary_dashboard_assignment.md
-        "Two request forms"):
+        build):
 
         - ``"two-map"`` (9.1.1 Build 25794169, 9.2, a 9.0.0.0 pre-release):
           ``assignedAssociations`` plus ``resetAssociations``, both always
@@ -490,7 +488,7 @@ class VCFOpsUIClient:
         resource kind's Summary tab renders) is readable only with
         ``is_template=True``; ``isLoading`` on the tab and on each widget is
         the one signal that holds on 9.0.2 and 9.1.1 alike (read on devel
-        9.0.2, 2026-10-24; knowledge/context/api-surface/summary_dashboard_pak_binding.md).
+        9.0.2, 2026-10-24).
         """
         s, csrf = self._require_auth()
         resp = s.post(
@@ -558,7 +556,6 @@ class VCFOpsUIClient:
         ``viewDefIds`` value is a JSON-stringified array of {id, name} objects.
         Sending a bare UUID string (the old shape) causes the handler to crash
         and return {"type":"exception","message":"Internal server error."}.
-        See knowledge/context/api-surface/dashboard_delete_api.md "2026-04-11 correction".
 
         WARNING: unsupported internal endpoint; may change between releases.
 
