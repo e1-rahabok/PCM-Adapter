@@ -469,3 +469,20 @@ The value keys a cluster carries. After release 1.0, each row also gets a state 
 ## Questions for round two
 
 The questions on this file, with their decisions, are in the [interview, round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md): Q-WS-72 to Q-WS-89. None is open.
+
+### R-ADP-027 A new Adapter Instance checks the vCenter certificate
+
+Why: an Adapter Instance in Trust on First Use mode connects to a vCenter without checking its certificate and sends the vCenter user and password, so a machine in the middle could read them; a new instance must verify unless the owner chooses otherwise on purpose.
+
+Source: the security review of 2026-12-01 ([security-review.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/security-review.md), finding SEC-12); R-WS-037; DESIGN-24; ASVS V9.2; the author, 2026-12-01 (a fix for new Adapter Instances only).
+
+Milestone: M4.
+
+- Given an Adapter Instance created after this change
+- When it is created with no certificate mode chosen
+- Then its mode is Enabled or Pinned, and Trust on First Use is a mode the owner picks on purpose
+- And an Adapter Instance created before this change keeps the mode it has
+- And the adapter's documentation on TLS and security says which mode is the default and what Trust on First Use sends without verification
+
+Test scenarios:
+- T-ADP-027a (anywhere, automated by a unit test in `Management Pack/tests`, to write): a new instance's default mode is not Trust on First Use, and an existing instance configured with it still connects with it. A default left as Trust on First Use fails this.
