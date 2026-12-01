@@ -85,6 +85,13 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - Verify a claim from an audit, a review or another session against the files. Report a contradiction with both sources.
 - Before saying that work is built, merged or run, your own or another session's: read it on the default branch.
 
+## Best-practice review
+
+- At the start of each milestone, and before a repository or a site is made public or switched over: the architect reads each area of the workspace's [best-practice list](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/best-practice-review.md) against the repositories, the platforms and the lab, and writes the gaps, with severity, into that file.
+- Name a gap before the author finds it. A gap that costs money or opens access goes to the author in the same session, with its context, options and a recommendation.
+- Write each confirmed gap as a requirement or a ROADMAP line before any work on it.
+- Add an area to the list when a gap shows one is missing.
+
 ## Replies to the author
 
 - Bullet points and short sentences. Each name in full on first use.
