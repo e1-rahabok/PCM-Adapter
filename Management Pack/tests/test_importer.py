@@ -32,7 +32,7 @@ def test_a_row_with_no_tls_columns_gets_the_defaults(tmp_path):
     path = tmp_path / "vcenters.csv"
     path.write_text("vcenter_host,vcenter_user,vcenter_password\nvc01,svc,pw\n", encoding="utf-8")
     ids = identifiers(importer.read_csv(str(path))[0])
-    assert ids["vcenter_tls_validation"] == "Trust on First Use"
+    assert ids["vcenter_tls_validation"] == "Enabled"
     assert ids["guest_tls_validation"] == "Pinned"
     assert "vcenter_thumbprint" not in ids
 
@@ -83,7 +83,7 @@ def test_the_importer_and_the_adapter_agree_on_the_names_and_values():
     assert importer.IDENTIFIER_GUEST_TLS_VALIDATION == constants.GUEST_TLS_VALIDATION
     assert importer.VCENTER_TLS_MODES == tuple(tls.VCENTER_MODES)
     assert importer.GUEST_TLS_MODES == tuple(guest_http.GUEST_MODES)
-    assert importer.DEFAULTS["vcenter_tls_validation"] == tls.DEFAULT_VCENTER_MODE
+    assert importer.DEFAULTS["vcenter_tls_validation"] == tls.NEW_INSTANCE_VCENTER_MODE
     assert importer.DEFAULTS["guest_tls_validation"] == guest_http.DEFAULT_GUEST_MODE
 
 

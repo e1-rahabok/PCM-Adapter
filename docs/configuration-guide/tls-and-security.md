@@ -33,7 +33,7 @@ The three settings are in the **Advanced Settings** of the [Adapter Instance](ad
 
 | Setting | Default | Modes |
 | :--- | :--- | :--- |
-| **vCenter TLS Validation** | `Trust on First Use` | `Trust on First Use`, `Enabled`, `Pinned` |
+| **vCenter TLS Validation** | `Enabled` for a new Adapter Instance; an existing one keeps its mode | `Trust on First Use`, `Enabled`, `Pinned` |
 | **vCenter Thumbprint (SHA-256)** | *(empty)* | Used only by `Pinned`. |
 | **Guest File Transfer TLS Validation** | `Pinned` | `Pinned`, `Strict`, `Disabled`. Used only when Windows monitoring is enabled. |
 
@@ -45,7 +45,7 @@ An Adapter Instance created before these settings existed has them empty, which 
 
 | Mode | What the adapter does | When the check fails |
 | :--- | :--- | :--- |
-| `Trust on First Use` (default) | Connects with any certificate. In every collection it compares the certificate's SHA-256 thumbprint with the one recorded on the vCenter object. | Reports the change and keeps collecting. |
+| `Trust on First Use` (the mode of an Adapter Instance with no value set, so existing instances keep it) | Connects with any certificate. In every collection it compares the certificate's SHA-256 thumbprint with the one recorded on the vCenter object. | Reports the change and keeps collecting. |
 | `Enabled` | Checks the certificate chain and host name against the trust store of the Cloud Proxy. | Does not connect. |
 | `Pinned` | Compares the certificate with **vCenter Thumbprint (SHA-256)** before the user name and password are sent. | Does not connect. |
 
@@ -53,7 +53,7 @@ An Adapter Instance created before these settings existed has them empty, which 
 
 The VCF Operations vCenter account works the same way: you accept the certificate when you add the vCenter. The adapter does the same, and then compares the certificate in every collection.
 
-> **Warning.** The user name and password are sent before the certificate is checked. On the first connection, a server that impersonates vCenter receives them. Use `Pinned` or `Enabled` on any network you don't fully trust. The default suits labs and trusted internal networks. The adapter log notes the mode at each connection.
+> **Warning.** The user name and password are sent before the certificate is checked. On the first connection, a server that impersonates vCenter receives them. Use `Pinned` or `Enabled` on any network you don't fully trust. A new Adapter Instance starts on `Enabled`; `Trust on First Use` suits labs and trusted internal networks, and is chosen on purpose. The adapter log notes the mode at each connection.
 
 The result is on the **vCenter** object in VCF Operations, under **vCommunity** > **Certificate**:
 
@@ -159,7 +159,7 @@ The Cloud Proxy pulls the adapter image from `ghcr.io`. In a regulated environme
 
 **Why Trust on First Use instead of no check.** Both connect in exactly the same cases, but Trust on First Use also reports when the certificate changes. That happens either because of a planned replacement or because another server answered as vCenter, and both are worth knowing. It costs one TLS handshake per collection, which sends no credentials, and it needs no setup. The thumbprint is stored in VCF Operations as a property of the vCenter object, so it survives a Cloud Proxy restart and a pack upgrade, and nothing is stored in the container.
 
-**Why not `Enabled` by default.** The Cloud Proxy does not trust the VMCA, so `Enabled` would stop most installations until someone imports a CA certificate or pins a thumbprint. That is a decision for the customer.
+**Why `Enabled` is the default for new instances.** The password goes to vCenter only after its certificate is checked (security review of 2026-12-01, SEC-12). The Cloud Proxy does not trust the VMCA, so a lab with a VMCA certificate pins the thumbprint or chooses `Trust on First Use`; an existing Adapter Instance keeps its mode.
 
 **Why a changed vCenter certificate is reported and not refused.** Certificates are replaced on a schedule. Refusing would stop collection at every planned replacement until someone updates the Adapter Instance. Reporting keeps the data coming and gives the customer what they need to act.
 

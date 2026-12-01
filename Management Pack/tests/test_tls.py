@@ -75,6 +75,27 @@ def test_default_mode_never_refuses_the_connection():
     assert tls.VCENTER_MODES[0] == tls.DEFAULT_VCENTER_MODE
 
 
+def test_SEC12_a_new_instance_is_offered_verified_tls_and_an_existing_one_keeps_its_mode():
+    """T-ADP-027a, R-ADP-027: the definition's default is Enabled; an instance with no value still connects as before."""
+    from definition import get_adapter_definition
+    found = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("key") == "vcenter_tls_validation":
+                found.append(node.get("default"))
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(get_adapter_definition().to_json())
+    assert found == [tls.ENABLED]
+    assert tls.vcenter_mode("") == tls.TRUST_ON_FIRST_USE
+    assert tls.vcenter_mode(None) == tls.TRUST_ON_FIRST_USE
+    assert tls.vcenter_mode("Trust on First Use") == tls.TRUST_ON_FIRST_USE
+
+
 # ---- the arguments for SmartConnect -------------------------------------------------------------------------
 
 def test_enabled_verifies_the_chain_and_the_host_name():

@@ -114,7 +114,7 @@ DEFAULTS = {
     "win_event_config_file": "windows_event_list",
     "service_monitoring": "Disabled",
     "win_event_monitoring": "Disabled",
-    "vcenter_tls_validation": "Trust on First Use",
+    "vcenter_tls_validation": "Enabled",
     "guest_tls_validation": "Pinned",
     "cluster_check_period_hours": "24",
     "periodic_cluster_check_time": "00:00",
@@ -148,7 +148,7 @@ class VCenterRow:
     win_user: str
     win_pass: str
     collector_name: str
-    vcenter_tls_validation: str = "Trust on First Use"
+    vcenter_tls_validation: str = "Enabled"
     vcenter_thumbprint: str = ""
     guest_tls_validation: str = "Pinned"
 

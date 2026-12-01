@@ -77,7 +77,7 @@ Only the three vCenter columns are required. Any other column can be left out or
 | `win_event_config_file` | No | `windows_event_list` | The configuration file of Windows Event Log IDs, without `.xml`. |
 | `service_monitoring` | No | `Disabled` | `Enabled` or `Disabled`: Windows Service monitoring, which also collects the Windows OS information. |
 | `win_event_monitoring` | No | `Disabled` | `Enabled` or `Disabled`: Windows Event Log monitoring. |
-| `vcenter_tls_validation` | No | `Trust on First Use` | How the vCenter certificate is checked: `Trust on First Use`, `Enabled` or `Pinned`. See [TLS and Security Settings](../../docs/configuration-guide/tls-and-security.md#vcenter-tls-validation). |
+| `vcenter_tls_validation` | No | `Enabled` | How the vCenter certificate is checked: `Trust on First Use`, `Enabled` or `Pinned`. See [TLS and Security Settings](../../docs/configuration-guide/tls-and-security.md#vcenter-tls-validation). |
 | `vcenter_thumbprint` | Only with `Pinned` | | SHA-256 or SHA-512 thumbprint of the vCenter certificate, with or without `:`. Required when `vcenter_tls_validation` is `Pinned`, and refused with any other mode. |
 | `guest_tls_validation` | No | `Pinned` | How the ESXi host certificate is checked for Windows monitoring: `Pinned`, `Strict` or `Disabled`. See [TLS and Security Settings](../../docs/configuration-guide/tls-and-security.md#guest-file-transfer-tls-validation). |
 | `win_user` | No | | Windows user name, needed only when Windows monitoring is enabled. |

@@ -6,11 +6,13 @@ For a VMware administrator
 The adapter logs in to vCenter with the service account of the Adapter Instance. The vCenter certificate is what
 proves that the server answering is really that vCenter. Many vCenters in the field use the certificate signed by
 the vCenter's own VMCA, or a self-signed one, which the Cloud Proxy does not trust. Securing that is the customer's
-choice, so by default the adapter never refuses to connect because of the certificate. It watches it instead.
+choice, so an Adapter Instance with no value set never refuses to connect because of the certificate. It watches it
+instead. A new Adapter Instance defaults to Enabled.
 
 The setting "vCenter TLS Validation" on the Adapter Instance (Advanced Settings) has three modes:
 
-  Trust on First Use  The default. The adapter connects whatever the certificate, the same way the VCF Operations
+  Trust on First Use  Used by an Adapter Instance with no value set; a new Adapter Instance defaults to Enabled
+                      (SEC-12). The adapter connects whatever the certificate, the same way the VCF Operations
                       vCenter account accepts a certificate when it is first added. Every collection it reads the
                       certificate's SHA-256 thumbprint and compares it with the one it recorded on the vCenter
                       object in VCF Operations:
@@ -57,7 +59,8 @@ PINNED = "Pinned"
 
 # The default first: VCF Operations shows the drop-down in this order.
 VCENTER_MODES = [TRUST_ON_FIRST_USE, ENABLED, PINNED]
-DEFAULT_VCENTER_MODE = TRUST_ON_FIRST_USE
+DEFAULT_VCENTER_MODE = TRUST_ON_FIRST_USE  # an Adapter Instance with no value keeps connecting as before
+NEW_INSTANCE_VCENTER_MODE = ENABLED  # what a new Adapter Instance is offered (SEC-12)
 
 # SHA-256 and SHA-512 only. SHA-1 is not accepted for a thumbprint that a person types in.
 _VCENTER_THUMBPRINT_LENGTHS = (64, 128)
@@ -97,7 +100,7 @@ def normalize_thumbprint(value: Optional[str], lengths=_VCENTER_THUMBPRINT_LENGT
 
 
 def vcenter_mode(value: Optional[str]) -> str:
-    """The mode from the Adapter Instance. Empty means the default, Trust on First Use. Anything unknown is refused.
+    """The mode from the Adapter Instance. Empty means the default, Trust on First Use (a new instance is offered Enabled). Anything unknown is refused.
 
     Empty is the normal case for an Adapter Instance created before this setting existed: it gets the default, so
     it keeps connecting exactly as before.
