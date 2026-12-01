@@ -82,6 +82,7 @@ class TlsServer:
     def __init__(self, directory):
         self.cert_file, self.key_file, self.der = make_certificate(directory)
         self.requests = []
+        self.rest_session = False  # True: answer the vCenter REST session calls (login, read, logout) as a vCenter does
         outer = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -96,9 +97,15 @@ class TlsServer:
                 self.end_headers()
                 self.wfile.write(body)
 
+            def do_DELETE(self):
+                outer.requests.append(("DELETE", self.path, b""))
+                self._reply(204 if outer.rest_session else 500)
+
             def do_GET(self):
                 outer.requests.append(("GET", self.path, b""))
-                if self.path.endswith("/vimServiceVersions.xml"):
+                if outer.rest_session:
+                    self._reply(200, b'{"value": ["lib-1"]}', "application/json")
+                elif self.path.endswith("/vimServiceVersions.xml"):
                     self._reply(200, VERSIONS_XML, "text/xml")
                 else:
                     self._reply(200, b"script output")
@@ -109,7 +116,10 @@ class TlsServer:
 
             def do_POST(self):
                 outer.requests.append(("POST", self.path, self._body()))
-                self._reply(500)
+                if outer.rest_session:
+                    self._reply(201, b'"session-1"', "application/json")
+                else:
+                    self._reply(500)
 
             def log_message(self, *args):
                 pass

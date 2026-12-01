@@ -182,3 +182,17 @@ def test_pinned_rest_login_reaches_a_server_with_the_pinned_certificate(tmp_path
             with reader:
                 pass
         assert [method for method, _, _ in server.requests] == ["POST"]
+
+
+def test_pinned_rest_read_and_logout_reach_a_server_with_the_pinned_certificate(tmp_path, ca_bundle):
+    """T-ADP-028a, clause "each of the three calls": the read and the logout carry the instance's own setting too."""
+    pytest.importorskip("cryptography")
+    from tls_server import TlsServer, thumbprint
+
+    with TlsServer(tmp_path) as server:
+        server.rest_session = True
+        reader = lib.LibraryReader("127.0.0.1", "user", "pw", False, server.port, thumbprint(server.der))
+        with reader:
+            assert reader.get("/content/library") == ["lib-1"]
+        # The logout hides its own failure, so the server's record is the proof that it arrived.
+        assert [method for method, _, _ in server.requests] == ["POST", "GET", "DELETE"]
