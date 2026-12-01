@@ -16,6 +16,13 @@ from urllib.parse import unquote
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 HEADING = re.compile(r"^(?:>\s*)*#{1,6}\s+(.*?)\s*#*\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
+# A link to a file under agent-e2's knowledge/ or ai-knowledge/ folder.
+KNOWLEDGE = re.compile(
+    r"^https?://(?:github\.com/e1-rahabok/agent-e2/(?:blob|tree)/[^/]+|raw\.githubusercontent\.com/e1-rahabok/agent-e2/[^/]+)/(?:ai-)?knowledge(?:/|$|#)"
+)
+ISVARA = re.compile(r"^https?://(?:www\.)?isvara\.io(?:[/?#]|$)", re.IGNORECASE)
+# An article address: /read/<book>/<page>, with an optional #<section>.
+ARTICLE = re.compile(r"^https?://(?:www\.)?isvara\.io/read/[^/?#]+/[^/?#]+/?(?:#[^\s]+)?$", re.IGNORECASE)
 
 
 def repo_root():
@@ -61,6 +68,31 @@ def links(path):
             if not fenced:
                 for m in LINK.finditer(line):
                     yield number, m.group(1)
+
+
+def find_knowledge_link_problems(text):
+    """Return (line, target, reason) for each link in Markdown text that is
+    a link to a file under agent-e2's knowledge/ or ai-knowledge/, or a link
+    to isvara.io whose address is not an article address.
+
+    Links inside fenced code are skipped. The bare site and /download are
+    always returned: the repository run decides which of them to allow
+    (T-REPO-009a, T-REPO-009b).
+    """
+    problems, fenced = [], False
+    for number, line in enumerate(text.splitlines(), 1):
+        if FENCE.match(line):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        for m in LINK.finditer(line):
+            target = m.group(1)
+            if KNOWLEDGE.match(target):
+                problems.append((number, target, "link to an agent-e2 knowledge file"))
+            elif ISVARA.match(target) and not ARTICLE.match(target):
+                problems.append((number, target, "link to isvara.io that is not an article"))
+    return problems
 
 
 def check(root):
