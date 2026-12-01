@@ -93,6 +93,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - Write for the author's background, as the brief's users section states it.
 - Name each thing by what it does. Leave out IDs, abbreviations, tool names and file paths; link a file only when the author must open it.
 - Separate what you know, what you believe and what you have not checked. Disagree when there is a reason.
+- When asking the author a question: first say what the thing is and why it is asked, in plain words, as if the author has not seen it; then the options with what each does, then a recommendation. A question that names a thing without saying what it is fails (the author, 2026-12-01: "Next time, always give context when you are asking", after a question about "the zip" that did not say which zip).
 - Describe how two parts relate by what one sends to, reads from or needs from the other.
 - Answer a question about the plan with the rule of the specification that decides it. When no rule decides it: say so, and follow Stop and ask.
 - When a reply says that something will be done: do it in the same session, or first add it as a line of ROADMAP.md or a question in OPEN-QUESTIONS.md.
