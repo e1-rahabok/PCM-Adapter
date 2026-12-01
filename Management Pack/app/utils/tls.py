@@ -57,7 +57,8 @@ PINNED = "Pinned"
 
 # The default first: VCF Operations shows the drop-down in this order.
 VCENTER_MODES = [TRUST_ON_FIRST_USE, ENABLED, PINNED]
-DEFAULT_VCENTER_MODE = TRUST_ON_FIRST_USE
+DEFAULT_VCENTER_MODE = TRUST_ON_FIRST_USE  # an Adapter Instance with no value keeps connecting as before
+NEW_INSTANCE_VCENTER_MODE = ENABLED  # what a new Adapter Instance is offered (SEC-12)
 
 # SHA-256 and SHA-512 only. SHA-1 is not accepted for a thumbprint that a person types in.
 _VCENTER_THUMBPRINT_LENGTHS = (64, 128)

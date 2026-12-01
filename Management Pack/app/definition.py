@@ -133,7 +133,8 @@ def get_adapter_definition() -> AdapterDefinition:
             constants.main.VCENTER_TLS_VALIDATION,
             values=tls.VCENTER_MODES,
             label="vCenter TLS Validation",
-            description="Trust on First Use (the default) connects whatever the certificate, records its "
+            description="Enabled (the default for a new Adapter Instance) and Pinned check the certificate before the user name and "
+                        "password are sent. Trust on First Use connects whatever the certificate, records its "
                         "thumbprint on the vCenter object, and reports when it changes, without stopping. "
                         "WARNING: it sends the user name and password before the certificate is checked, so an "
                         "impostor on the first connection receives them. Use Pinned or Enabled on a network you do not "
@@ -141,7 +142,7 @@ def get_adapter_definition() -> AdapterDefinition:
                         "Enabled: the certificate must be trusted by the Cloud Proxy, or the adapter does not "
                         "connect. Pinned: the certificate must match the vCenter Thumbprint below, or the adapter "
                         "does not connect.",
-            default=tls.DEFAULT_VCENTER_MODE,
+            default=tls.NEW_INSTANCE_VCENTER_MODE,
             required=False,
             advanced=True,
         )
