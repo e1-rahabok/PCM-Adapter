@@ -52,4 +52,4 @@ Source: SCOPE-3 (the adapter's documentation points to the knowledge); [SCOPE-8]
 - Then each link to a knowledge file becomes a link to the article written from it
 
 Test scenarios:
-- T-REPO-009a (anywhere, automated by the adapter's link check, [check_links.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/check-docs/check_links.py), extended): no page links to a file under agent-e2's `knowledge/`; every link to isvara.io names an article.
+- T-REPO-009a (anywhere, automated by the adapter's link check, [check_links.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/check-docs/check_links.py), to extend: it holds no test of these links today): no page links to a file under agent-e2's `knowledge/` or `ai-knowledge/`; every link to isvara.io names an article.
