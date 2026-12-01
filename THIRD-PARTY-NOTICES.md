@@ -23,4 +23,4 @@ The VCF vCommunity Adapter began as a fork of the upstream project of vmbro and 
 
 ## Images
 
-The screenshots under `docs/` and the adapter's icon show the VCF Operations interface, which Broadcom owns. Not checked: who took each image; the author confirms this before the list is final.
+The screenshots under `docs/` and the adapter's icon show the VCF Operations interface, which Broadcom owns. The author took the screenshots in the author's own labs (the author, 2026-12-01: "My labs.").
