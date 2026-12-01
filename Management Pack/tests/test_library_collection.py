@@ -144,7 +144,19 @@ def test_pinned_needs_a_sha256_thumbprint(thumbprint):
         lib.verify_for(tls.PINNED, thumbprint)
 
 
-def test_pinned_rest_login_sends_nothing_to_a_server_with_another_certificate(tmp_path):
+@pytest.fixture(params=["bundle unset", "bundle set"])
+def ca_bundle(request, monkeypatch):
+    """T-ADP-028a, T-ADP-028b: with and without the proxy's certificate file in REQUESTS_CA_BUNDLE."""
+    import certifi
+    for name in ("REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"):
+        if request.param == "bundle set":
+            monkeypatch.setenv(name, certifi.where())
+        else:
+            monkeypatch.delenv(name, raising=False)
+    return request.param
+
+
+def test_pinned_rest_login_sends_nothing_to_a_server_with_another_certificate(tmp_path, ca_bundle):
     pytest.importorskip("cryptography")
     from tls_server import TlsServer
     import requests
@@ -157,7 +169,7 @@ def test_pinned_rest_login_sends_nothing_to_a_server_with_another_certificate(tm
         assert server.requests == []
 
 
-def test_pinned_rest_login_reaches_a_server_with_the_pinned_certificate(tmp_path):
+def test_pinned_rest_login_reaches_a_server_with_the_pinned_certificate(tmp_path, ca_bundle):
     pytest.importorskip("cryptography")
     from tls_server import TlsServer, thumbprint
     import requests
