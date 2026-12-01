@@ -1,6 +1,6 @@
 # VM Performance KPI
 
-**VM Performance** is a 0 to 100 % score for a virtual machine. 100 is best. It scores the VM as a virtual motherboard: whether ESXi gives it the CPU, memory, disk and network it asks for. It combines 9 sub-metrics. What it means and how to read it: Agent E2's [VM Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/vm/vm-performance.md).
+**VM Performance** is a 0 to 100 % score for a virtual machine. 100 is best. It scores the VM as a virtual motherboard: whether ESXi gives it the CPU, memory, disk and network it asks for. It combines 9 sub-metrics. What it means and how to read it: Agent E2's [VM Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/vm/vm-performance.md).
 
 What happens inside Windows or Linux is scored separately, by [Guest OS Performance](guest-os-performance.md).
 
@@ -41,7 +41,7 @@ The 20-second peaks are used where they exist, rather than the 5-minute averages
 
 Memory Wait is Memory Contention plus NVMe wait. See [Memory Wait](memory-wait.md).
 
-Memory Zip Swap is divided by the memory the guest OS uses (`guest|used_memory`), as the "vSphere VM Memory Zip Swap" super metric that it replaces did. Why: Agent E2's [VM Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/vm/vm-performance.md), section Reasons.
+Memory Zip Swap is divided by the memory the guest OS uses (`guest|used_memory`), as the "vSphere VM Memory Zip Swap" super metric that it replaces did. Why: Agent E2's [VM Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/vm/vm-performance.md), section Reasons.
 
 ## Step 2 and 3: Score each sub-metric, then combine
 
@@ -63,7 +63,7 @@ Every sub-metric is lower-is-better, and 0 is best.
 | VM Memory Ballooned | % | 2 | 4 | 8 | 16 |
 | VM swapped + zipped memory | % | 0.25 | 0.5 | 1 | 2 |
 
-**Excluded.** The source table marks three green ranges "Excluded". While a value is in that range, it is left out of the KPI, as [described for every KPI](../../concepts/kpi-scoring-models.md#skip-when-green). Why these three: Agent E2's [VM Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/vm/vm-performance.md), section Sub-metrics.
+**Excluded.** The source table marks three green ranges "Excluded". While a value is in that range, it is left out of the KPI, as [described for every KPI](../../concepts/kpi-scoring-models.md#skip-when-green). Why these three: Agent E2's [VM Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/vm/vm-performance.md), section Sub-metrics.
 
 - CPU Overlap below 0.5 %.
 - Network Dropped Tx at exactly 0. Any dropped packet is yellow.

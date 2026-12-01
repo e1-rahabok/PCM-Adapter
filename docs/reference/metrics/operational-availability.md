@@ -1,6 +1,6 @@
 # Operational Availability
 
-**Operational Availability** shows whether ESXi hosts and clusters are available to run workloads, in %. It is published on the host, the cluster, the vCenter and the vSphere World object. What it means and how to read it: Agent E2's [Cluster and ESXi availability metrics](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/metrics/availability.md).
+**Operational Availability** shows whether ESXi hosts and clusters are available to run workloads, in %. It is published on the host, the cluster, the vCenter and the vSphere World object. What it means and how to read it: Agent E2's [Cluster and ESXi availability metrics](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/metrics/availability.md).
 
 It replaces the "ESXi Host Operational Availability" and "Cluster Operational Availability" super metrics and fixes problems in their formulas. See [Changes from the super metrics](#changes-from-the-super-metrics).
 

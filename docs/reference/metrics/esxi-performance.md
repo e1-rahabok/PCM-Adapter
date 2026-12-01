@@ -1,6 +1,6 @@
 # ESXi Performance KPI
 
-**ESXi Performance** is a 0 to 100 % score for an ESXi host. 100 is best. It measures the contention the VMs on the host have now. What it means and how to read it: Agent E2's [ESXi Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/esxi/esxi-performance.md).
+**ESXi Performance** is a 0 to 100 % score for an ESXi host. 100 is best. It measures the contention the VMs on the host have now. What it means and how to read it: Agent E2's [ESXi Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/esxi/esxi-performance.md).
 
 Eight sub-metrics take the worst VM and the 90th percentile of the powered-on VMs on the host: 90 % of the VMs are at or below the 90th percentile.
 

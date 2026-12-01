@@ -2,7 +2,7 @@
 
 **Cluster Risk** is a 0 to 100 % value for a vSphere cluster. **Higher is worse: 0 is no risk, 100 is the highest risk.** Cluster Consumption works the same way. The other KPIs are higher-is-better.
 
-Cluster Risk is a leading indicator of contention; [Cluster Performance](cluster-performance.md) scores the contention that is happening now. What Cluster Risk means and how to read it: Agent E2's [Cluster Risk (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/models/cluster-risk.md).
+Cluster Risk is a leading indicator of contention; [Cluster Performance](cluster-performance.md) scores the contention that is happening now. What Cluster Risk means and how to read it: Agent E2's [Cluster Risk (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/models/cluster-risk.md).
 
 Every sub-metric takes the highest or worst ESXi host in the cluster.
 
@@ -37,7 +37,7 @@ VCF Operations shows each sub-metric under the Agent E2 catalog name (Label belo
 
 Every row scores 100 at 0, except CPU Imbalance, which scores 100 at 1: one running thread per running core. Any imbalance above 1 is yellow.
 
-**Excluded.** The source table marks five green ranges as "Excluded", and the Active Memory row is excluded in the same way, so six rows are. While these sub-metrics are green, they are left out of the KPI instead of scoring 100. They count once they leave green. Why: Agent E2's [Cluster Risk (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/models/cluster-risk.md), section Thresholds.
+**Excluded.** The source table marks five green ranges as "Excluded", and the Active Memory row is excluded in the same way, so six rows are. While these sub-metrics are green, they are left out of the KPI instead of scoring 100. They count once they leave green. Why: Agent E2's [Cluster Risk (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/models/cluster-risk.md), section Thresholds.
 
 ## How each sub-metric is calculated
 
@@ -83,7 +83,7 @@ Placement is by name, because `summary|parentCluster` and `summary|parentHost` h
 | 2 | `mem\|host_provisioned` | The first returns nothing or 0. Also in KB. |
 
 - If both return nothing, the memory rows of that host are left out. They are never scored against a guess.
-- The expanded capacity (DRAM + NVMe) is never used. Why: Agent E2's [Cluster Risk (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/models/cluster-risk.md), section DRAM as the memory base.
+- The expanded capacity (DRAM + NVMe) is never used. Why: Agent E2's [Cluster Risk (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/models/cluster-risk.md), section DRAM as the memory base.
 
 ### When a VM is a monster
 

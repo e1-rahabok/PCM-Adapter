@@ -45,7 +45,7 @@ BAD_PACKETS = bad_network_packets_metric("ESXi Bad Network Packets")
 METRICS = VM_CONTENTION_METRICS + [BAD_PACKETS]
 PUBLISHED_METRICS = METRICS
 
-# The labels VCF Operations shows, in the words of the Agent E2 catalog (knowledge/catalog/thresholds-performance.yaml).
+# The labels VCF Operations shows, in the words of the Agent E2 catalog (ai-knowledge/catalog/thresholds-performance.yaml).
 # The keys stay the row names: renaming a key would start a new metric and leave its history behind. The CPU and disk
 # and memory rows read a 20-second peak, so their labels say peak. The memory rows are Memory Wait (Memory Contention
 # plus NVMe wait, metrics/vm/memory_wait.py): the key keeps the word latency, the label says wait.

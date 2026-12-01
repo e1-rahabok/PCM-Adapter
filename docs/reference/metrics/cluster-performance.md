@@ -1,6 +1,6 @@
 # Cluster Performance KPI
 
-**Cluster Performance** is a 0 to 100 % score for a vSphere cluster. 100 is best. It measures the contention the VMs have now, from 9 sub-metrics. What it means and how to read it: Agent E2's [Cluster Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/cluster-performance.md).
+**Cluster Performance** is a 0 to 100 % score for a vSphere cluster. 100 is best. It measures the contention the VMs have now, from 9 sub-metrics. What it means and how to read it: Agent E2's [Cluster Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/cluster-performance.md).
 
 The KPI and its 9 sub-metrics are published on the cluster object under `vCommunity|Cluster Performance`. The KPI is `vCommunity|Cluster Performance|Cluster Performance Score`.
 
@@ -58,7 +58,7 @@ Because the weight grows smoothly as the score falls, a sub-metric that gets wor
 | 90th Percentile VM Disk Latency | ms | 20 | 40 | 60 | 80 |
 | Highest ESXi Bad Network Packets | % | Excluded (exactly 0) | 0.2 | 0.4 | 0.8 |
 
-Why the limits are what they are, and why the worst-VM rows have higher limits than the 90th-percentile rows: Agent E2's [Cluster Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/cluster-performance.md) and [KPI design](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/performance/performance-kpi-design.md), section Depth and breadth.
+Why the limits are what they are, and why the worst-VM rows have higher limits than the 90th-percentile rows: Agent E2's [Cluster Performance (%)](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/cluster-performance.md) and [KPI design](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/performance-kpi-design.md), section Depth and breadth.
 
 **Excluded.** The source table marks the green range of bad network packets, exactly 0, as "Excluded". While the value is 0, the sub-metric is left out of the KPI. Any bad packet is yellow, and then it counts.
 
