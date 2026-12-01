@@ -503,6 +503,6 @@ Milestone: M4.
 - And no code path turns certificate checking off outside the modes the owner chose
 
 Test scenarios:
-- T-ADP-028a (anywhere, automated by `test_pinned_rest_login_reaches_a_server_with_the_pinned_certificate` in `Management Pack/tests/test_library_collection.py`, run with and without `REQUESTS_CA_BUNDLE` set): a server with the pinned certificate receives the login. A login that still uses the session-level setting fails this when the variable is set.
-- T-ADP-028b (anywhere, automated by `test_pinned_rest_login_sends_nothing_to_a_server_with_another_certificate` in the same file, with the variable set): a server with another certificate sees no request and the call raises a fingerprint error. A build that falls back to the chain check or to no check fails this.
+- T-ADP-028a (anywhere, automated by `test_pinned_rest_login_reaches_a_server_with_the_pinned_certificate` in `Management Pack/tests/test_library_collection.py`, to extend: the build sets `REQUESTS_CA_BUNDLE` with `monkeypatch.setenv`, as `test_guest_http.py` does, and the test runs with it set): a server with the pinned certificate receives the login. A login that still uses the session-level setting fails this when the variable is set.
+- T-ADP-028b (anywhere, automated by `test_pinned_rest_login_sends_nothing_to_a_server_with_another_certificate` in the same file, to extend: the build sets the variable the same way): a server with another certificate sees no request and the call raises a fingerprint error. A build that falls back to the chain check or to no check fails this.
 - T-ADP-028c (anywhere, automated by `test_no_hardcoded_tls_bypass_in_the_code` in `Management Pack/tests/test_tls.py`): no code turns certificate checking off outside the chosen modes.
