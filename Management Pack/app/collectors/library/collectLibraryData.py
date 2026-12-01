@@ -42,24 +42,27 @@ class LibraryReader:
         self.password = password
         self.session = requests.Session()
         self.session.verify = verify
+        # requests lets REQUESTS_CA_BUNDLE (or CURL_CA_BUNDLE) replace a session-level setting of False for verify, which brings the chain
+        # check back on a pinned or Trust on First Use connection. The setting passed on every call is not replaced.
+        self._verify = verify
         if fingerprint:
             self.session.mount("https://", tls.PinnedAdapter(fingerprint))
 
     def __enter__(self) -> "LibraryReader":
-        response = self.session.post(f"{self.base}/session", auth=(self.user, self.password), timeout=60)
+        response = self.session.post(f"{self.base}/session", auth=(self.user, self.password), timeout=60, verify=self._verify)
         response.raise_for_status()
         self.session.headers["vmware-api-session-id"] = response.json()
         return self
 
     def __exit__(self, *exc_info: Any) -> None:
         try:
-            self.session.delete(f"{self.base}/session", timeout=60)
+            self.session.delete(f"{self.base}/session", timeout=60, verify=self._verify)
         except requests.RequestException:
             pass
         self.session.close()
 
     def get(self, path: str) -> Any:
-        response = self.session.get(f"{self.base}{path}", timeout=60)
+        response = self.session.get(f"{self.base}{path}", timeout=60, verify=self._verify)
         response.raise_for_status()
         return _value(response.json())
 
