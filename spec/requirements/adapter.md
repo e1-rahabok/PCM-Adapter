@@ -486,3 +486,23 @@ Milestone: M4.
 
 Test scenarios:
 - T-ADP-027a (anywhere, automated by a unit test in `Management Pack/tests`, to write): a new instance's default mode is not Trust on First Use, and an existing instance configured with it still connects with it. A default left as Trust on First Use fails this.
+
+### R-ADP-028 A pinned vCenter login stays pinned when the proxy sets a certificate file
+
+Why: an administrator who pins a vCenter certificate chose to trust that one certificate and no chain; when the host sets `REQUESTS_CA_BUNDLE` or `CURL_CA_BUNDLE`, the library replaces a session-level setting of no chain check with the file, so the login of a Pinned or Trust on First Use instance fails on a self-signed vCenter before the fingerprint check runs, and the pin the administrator chose does not work.
+
+Source: the security review of 2026-12-01 ([security-review.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/security-review.md), finding SEC-12); R-ADP-027; R-WS-037; DESIGN-24; ASVS V9.2; the PCM-Adapter pull request 155, which found the fault on a Cloud Proxy with the variable set.
+
+Milestone: M4.
+
+- Given an Adapter Instance in Pinned or Trust on First Use mode, and `REQUESTS_CA_BUNDLE` or `CURL_CA_BUNDLE` set in the environment
+- When the adapter logs in to the vCenter REST API, reads from it and logs out
+- Then each of the three calls carries the instance's own certificate setting on the call, so the environment variable changes none of them
+- And a vCenter whose certificate matches the pin accepts the login
+- And a vCenter whose certificate has another fingerprint receives no request: the connection fails closed with a fingerprint error
+- And no code path turns certificate checking off outside the modes the owner chose
+
+Test scenarios:
+- T-ADP-028a (anywhere, automated by `test_pinned_rest_login_reaches_a_server_with_the_pinned_certificate` in `Management Pack/tests/test_library_collection.py`, run with and without `REQUESTS_CA_BUNDLE` set): a server with the pinned certificate receives the login. A login that still uses the session-level setting fails this when the variable is set.
+- T-ADP-028b (anywhere, automated by `test_pinned_rest_login_sends_nothing_to_a_server_with_another_certificate` in the same file, with the variable set): a server with another certificate sees no request and the call raises a fingerprint error. A build that falls back to the chain check or to no check fails this.
+- T-ADP-028c (anywhere, automated by `test_no_hardcoded_tls_bypass_in_the_code` in `Management Pack/tests/test_tls.py`): no code turns certificate checking off outside the chosen modes.
