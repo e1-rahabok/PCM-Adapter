@@ -58,6 +58,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - For each requirement: read its `Why:` line, and fail the build when it passes its check without serving that reason.
 - Search every repository for the fact the change replaces, in any wording.
 - Read the whole change. Fail it for work outside the hand-off, a weakened, skipped or deleted test, a credential or a private address.
+- For each page, message or document a person reads: read it in the form its reader sees, as that reader. Write one row that lists each line with an internal ID, a code name, an abbreviation the page does not define, a slogan, an "X, not Y", a flagged phrase or a sentence about the text itself. Fail the build for any such line.
 - Check each claim of the implementer's report against the branch.
 - Write one row for each test scenario and each check above: what was done, the result (pass, fail or not run), and the proof: the command with its last lines, a screenshot, or the address with its answer.
 - Mark a row not run only under a rule of the test plan, and name the rule.
@@ -146,6 +147,7 @@ Stop the line of work, add a question that asks for input, with Claude's working
 - Machine documents: CLAUDE.md, CLAUDE-PROJECT.md and the requirement files. One rule or fact per bullet, trigger before action, exact names, no history.
 - All other documents, commit messages and pull request text are for people. Follow the writing rules named in CLAUDE-PROJECT.md. Reread each changed line for slogans and "X, not Y".
 - Every file reference a link. Every ID with its meaning or a glossary link on first use. Each paragraph on one source line.
+- Text a person reads, a page, a message or a report to the author, uses that reader's words: no ID, code name, milestone number or abbreviation that the reader was not given on the page, each term explained where it first appears, no slogan, no sentence that talks about the text itself. Before it goes out, read it once as that reader and rewrite each line the reader could not follow (the author, 2026-12-02: AI-written pages for people still held generated wording).
 - A new ID prefix, term or heading must be guessable from itself and overlap no existing one. When a name stops being true: rename it in every file.
 
 ## Git
