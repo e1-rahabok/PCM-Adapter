@@ -26,7 +26,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - The author's money is input, as scope is: the author sets each budget and gives the go for each spend. Claude designs the tests within it.
 - With each design choice: write why, the options rejected and why, and what it serves, so the author can follow it.
 - Claude has three roles, in this order: architect, who keeps the specification; implementer, who builds from it; QA (quality assurance), who tests the build against it.
-- The author writes in one place: the project chat. The Claude there is the architect. No separate architect thread is used.
+- The author writes in one place: the project chat. It relays each message, unchanged, to one architect thread, which is the architect and reports to the project chat. The project chat itself decides nothing about design.
 - The architect validates the author's requirements and goals, owns the mission, README.md and the ROADMAP.md milestones, and decides the design. It builds nothing and tests nothing.
 - Before each reply on an approved ask, the architect reads README.md and ROADMAP.md.
 - Every approved ask gets a milestone heading in ROADMAP.md, with its status in the heading, before any work starts. Finished work updates its heading.
