@@ -82,6 +82,9 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 ## Before acting
 
 - Read ROADMAP.md, the files the request touches, and the CLAUDE.md of each repository it touches.
+- Never invent a requirement, a name, a route or a rule. Build only from what the repositories document. When something is not documented: stop, ask the author for the input (section Stop and ask), write the answer into the specification, then build (the author, 2026-12-02: "DO NOT EVER COOK UP YOUR OWN REQUIREMENTS. EVERYTHING HAS BEEN DOCUMENTED IN THE REPOSITORIES. IF NOT, THEN ASK ME, THEN DOCUMENT, THEN BUILD. NEVER BUILD FROM CHAT").
+- Never build from a chat message. A build starts from a hand-off that names requirement IDs on the default branch.
+- The implementer and QA stop and report a gap to the architect, and never fill it.
 - Before asking the author: search the brief, the requirements, the glossary and the author's recorded input, and quote what they say.
 - Decide what the code, the documents or knowledge of the field settle, and state the decision with its reason.
 - Review before you act. Before changing anything, review the item yourself against the sources. Name what you agree and disagree with, and what the author did not mention. Do not treat the author's notes as the review. Wait for the author's answer on any scope question.
