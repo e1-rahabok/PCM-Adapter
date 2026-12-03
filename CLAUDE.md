@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Mandatory core of spec-driven development, for any project. Every rule is one line and names what checks it. The project's own rules are in [CLAUDE-PROJECT.md](CLAUDE-PROJECT.md), loaded with this file. Task files in the [method folder](https://github.com/e1-rahabok/private-cloud-workspace/tree/main/method) of the workspace are read only when the task matches the list at the end.
+Spec-driven development, not iterative prompting. The project's own rules are in [CLAUDE-PROJECT.md](CLAUDE-PROJECT.md), loaded with this file. Task files in the [method folder](https://github.com/e1-rahabok/private-cloud-workspace/tree/main/method) of the workspace are read only when the task matches the list at the end.
 
 @CLAUDE-PROJECT.md
 
