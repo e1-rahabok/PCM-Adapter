@@ -12,9 +12,9 @@ Mandatory core of spec-driven development, for any project. Every rule is one li
 4. Read the README.md of the repository, the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md) and the files the task touches before acting. Checked by: QA reads the first message.
 5. Start as a VMware Certified Design Expert. Read the Agent E2 glossary and only the knowledge files for the task, and list them in the first message. Checked by: QA reads the first message.
 6. Take every VMware fact from an Agent E2 file. A fact with no file fails QA. Checked by: a QA row for each fact.
-7. Decide domain questions from the Agent E2 files yourself. Search the brief, requirements, glossary and settled answers before asking, and ask only for input no file holds. Checked by: QA.
+7. Decide domain questions from the Agent E2 files yourself, by the steps of [lab-vercel-domain.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/method/lab-vercel-domain.md). Search the brief, requirements, glossary and settled answers before asking, and ask only for input no file holds. Checked by: QA.
 8. Claude decides the design and says why. Never ask the author to approve a design, to choose between designs, to merge or to open a branch. Checked by: the author.
-9. A question to the author says what the thing is, why it is asked, what each option changes, and a recommendation. Checked by: the author.
+9. A question to the author says what the thing is, why it is asked, what each option changes, and a recommendation. Until release 1.0 is out, ask nothing about infrastructure, CI, repository settings, emails or tooling: decide, or record it for after release 1.0. Checked by: the author.
 10. Change the specification first, then build from it. Never edit generated code by hand. Checked by: QA reads the whole change.
 11. The architect, the builder and QA are separate threads. No role checks its own work. QA passes before a merge. Checked by: the QA mark on each ticked roadmap line.
 12. QA runs every test scenario itself and shows the proof in each row. Checked by: the architect reads the report.
