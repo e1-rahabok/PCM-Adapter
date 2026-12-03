@@ -1,15 +1,13 @@
 # CLAUDE-PROJECT.md
 
-Rules, tools and paths of PCM-Adapter, the repository of the VCF vCommunity Adapter. Loaded with [CLAUDE.md](CLAUDE.md), which holds the method. This repository is one of several; work across them follows the workspace's [CLAUDE-PROJECT.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/CLAUDE-PROJECT.md).
+Rules, tools and paths of PCM-Adapter, the repository of the VCF vCommunity Adapter. Loaded with [CLAUDE.md](CLAUDE.md), which holds the mandatory core. The task files, which hold the rest of the method, are in the workspace's [method folder](https://github.com/e1-rahabok/private-cloud-workspace/tree/main/method). This repository is one of several; work across them follows the workspace's [CLAUDE-PROJECT.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/CLAUDE-PROJECT.md).
 
 ## Files of the method
 
 - Roadmap, open questions and the specification that binds several repositories: the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md), [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/OPEN-QUESTIONS.md), [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) (goals, scope, constraints, risks) and [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md) (contracts and design choices).
-- No milestone hook runs here. Before acting, read the open milestone in the workspace's ROADMAP.md: the first heading that ends with neither ": done" nor ": in review" (R-WS-022 in the workspace's [workspace.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/workspace.md)). A milestone in review waits for the author, and the next may open on the author's word.
-- Every pull request description holds `Roadmap: M<n>, <the start of its line in the workspace's ROADMAP.md>` or `Roadmap: none, <reason>` (R-WS-023 in the same file).
+- Open milestone: the first heading of the workspace's [ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md) that ends with neither ": done" nor ": in review". A milestone in review waits for the author, and the next may open on the author's word.
 - Requirements of this repository: [`spec/requirements/`](spec/requirements) (DESIGN-4). The KPI definitions' contract requirements are in the workspace's [kpi-definitions.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/kpi-definitions.md). Each requirement belongs to the workspace milestone that ROADMAP.md names.
 - Questions inside this repository: [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md), IDs Q-ADP-n (DESIGN-23).
-- Spending on Vercel AI Gateway: the workspace's [CLAUDE-PROJECT.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/CLAUDE-PROJECT.md), section Spending (CONSTRAINT-1). A paid step under US$10 starts without asking once its need is named; a paid step of US$10 or more waits for the author's go.
 
 ## VCF vCommunity Adapter
 
