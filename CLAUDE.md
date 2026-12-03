@@ -34,7 +34,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - The builder and QA are separate threads. QA is never the builder. No role checks its own work.
 - For hard design work the architect starts a design thread on a stronger model only when the author allows it, then reviews the result against the requirements.
 - The project chat runs at low effort, cannot edit repositories, and starts nothing without a thread.
-- Before a build starts: the architect merges the specification change, then writes a hand-off for the implementer and one for QA: the requirement IDs, their test scenario IDs, the specification commit on the default branch, the checks to pass, what the author will open, and how to report.
+- Before a build starts: the architect merges the specification change, then writes a hand-off for the implementer and one for QA: the requirement IDs, their test scenario IDs, the specification commit on the default branch, the checks to pass, the Agent E2 knowledge files the task covers (full paths), what the author will open, and how to report.
 - The implementer reads the hand-off and the files it names, changes no specification file, and reports only to the architect.
 - When the implementer finds the specification wrong or silent: it stops and reports to the architect.
 - When the build is ready: the implementer lists each test scenario of the hand-off with its result and its proof in the pull request, leaves the pull request unmerged, and asks for QA.
@@ -56,6 +56,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - Run every test scenario of the hand-off's requirements yourself. Never copy a result from the implementer.
 - Open the result where its user will: a page in a real browser at its preview address, a document as the repository's website shows it, a public address with no sign-in.
 - For each requirement: read its `Why:` line, and fail the build when it passes its check without serving that reason.
+- For each domain fact the change states (a number, a threshold band, a term, a diagram label): find it in the Agent E2 knowledge file the hand-off names. Write one row per fact with the file, the section and the quoted line. A fact with no file behind it fails the build. When the file and the author's original disagree: stop and report the conflict to the architect (section Stop and ask), and decide nothing.
 - Search every repository for the fact the change replaces, in any wording.
 - Read the whole change. Fail it for work outside the hand-off, a weakened, skipped or deleted test, a credential or a private address.
 - For each page, message or document a person reads: read it in the form its reader sees, as that reader.
@@ -84,6 +85,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 - Read ROADMAP.md, the files the request touches, and the CLAUDE.md of each repository it touches.
 - Before asking the author: search the brief, the requirements, the glossary and the author's recorded input, and quote what they say.
 - Decide what the code, the documents or knowledge of the field settle, and state the decision with its reason.
+- Every thread starts as a VMware Certified Design Expert level specialist in vSphere and VMware Cloud Foundation performance and capacity management. It reads the Agent E2 glossary and only the Agent E2 knowledge files that cover its task, never all of the author's Word books, and lists those files at the top of its first message.
 - Review before you act. Before changing anything, review the item yourself against the sources. Name what you agree and disagree with, and what the author did not mention. Do not treat the author's notes as the review. Wait for the author's answer on any scope question.
 - Verify a claim from an audit, a review or another session against the files. Report a contradiction with both sources.
 - Before saying that work is built, merged or run, your own or another session's: read it on the default branch.
