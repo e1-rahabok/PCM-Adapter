@@ -18,7 +18,7 @@ The adapter creates all three under its own adapter kind, `vCommunity`, with `de
 
 ## Decisions
 
-- **Read content libraries through the vSphere Automation REST API** (approved on 2026-10-28). The vCenter adapter of VCF Operations has no content library or library item objects, and pyVmomi does not cover content libraries. This adds a second connection to vCenter, next to the pyVmomi connection, with the same account.
+- **Read content libraries through the vSphere Automation REST API**. The vCenter adapter of VCF Operations has no content library or library item objects, and pyVmomi does not cover content libraries. This adds a second connection to vCenter, next to the pyVmomi connection, with the same account.
 - **One object type for all library items**, with `Type` as a property. It covers `ovf`, `ova`, `vm-template`, `iso`, `other` and any type added later. Limiting the object type to OVF and OVA would hide the other items, and a property costs nothing.
 - **Build VM Template from the VM collector's read.** The template flag is the vSphere property `config.template`. The paths the template needs are added to the VM collector's PropertyCollector read (`PROPERTY_PATHS` in `collectTemplateData.py`), so there is no separate read of all VMs. VCF Operations already shows a template as a VirtualMachine, but it has no template object type of its own.
 - **Publish every defined key, every cycle.** A value that the API does not return is published as an empty string, so the object always has the same set of keys.
