@@ -1,11 +1,25 @@
-# Opens a pull request when a pinned dependency or a GitHub Action has a newer release.
+# Opens a pull request when a pinned dependency or a GitHub Action has a newer release, and for every security advisory.
+# Weekly; minor and patch updates of one package system arrive in one grouped pull request; a major version of a
+# package is ignored until a requirement plans it. Security updates are not grouped and not ignored: each opens at once.
 version: 2
 updates:
   - package-ecosystem: "pip"
     directory: "/Management Pack"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      pip-minor-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 5
+    # GitHub Actions: major versions stay allowed (a new tag, low risk); minor and patch updates are grouped.
+    groups:
+      actions-minor-patch:
+        update-types: ["minor", "patch"]
