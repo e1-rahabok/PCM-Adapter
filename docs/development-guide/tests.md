@@ -73,6 +73,7 @@ The CI workflow (`.github/workflows/ci.yml`) runs on every pull request and on e
 | `test_config_files.py` | The lists read from the configuration files, the refusal of invalid XML, and problem texts that name the file. |
 | `test_importer.py` | The bulk Adapter Instance importer: the TLS columns, and that every advanced setting is sent with the adapter's default. See [Importer](../../tools/bulk-adapter-instances/importer.md). |
 | `test_review_tool.py` | The engineering review evidence tool: citations, the finding and decision traceability, and the report. See [Review Tool](../../tools/check-review-evidence/review.md). |
+| `test_resource_pool_performance.py` | Resource Pool Performance: the average, child pools, no value, a failed read. |
 | `test_relationship_update_mode.py` | The collection result uses the `PER_OBJECT` relationship mode, so Business Application memberships are kept. See [Business Application Performance](../reference/metrics/business-application-performance.md#membership-is-kept). |
 | `test_library_collection.py` | Content Library and Library Item: items are children of their library, the library has no parent link, the metrics and properties, a failed read publishes nothing and logs a warning, the TLS mode of the REST connection, and the pinned login against a local HTTPS server. |
 | `test_vm_template.py` | VM Template: built only for a VM marked as a template, with no parent link. |

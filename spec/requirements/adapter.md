@@ -507,3 +507,29 @@ Test scenarios:
 - T-ADP-028b (anywhere, automated by `test_pinned_rest_login_sends_nothing_to_a_server_with_another_certificate` in the same file, to extend: the build sets the variable the same way): a server with another certificate sees no request and the call raises a fingerprint error. A build that falls back to the chain check or to no check fails this.
 - T-ADP-028d (anywhere, automated by a unit test in `Management Pack/tests/test_library_collection.py`, to write): with `REQUESTS_CA_BUNDLE` set through `monkeypatch.setenv`, the login, the read and the logout of an instance in Pinned mode and of one in Trust on First Use mode each carry the instance's certificate setting. The test observes each call twice: the server records the `POST` login, the `GET` read and the `DELETE` logout it receives, and a wrapper on the session adapter's `send` records the `verify` value each of the three requests carries. The shared test server `Management Pack/tests/tls_server.py` gains a login answer with a session id, a JSON `GET` answer and a `DELETE` handler, and `test_guest_http.py` still passes with it. The logout's failure is swallowed by `LibraryReader.__exit__`, so the test reads the recorded value and not the outcome of the call. A build whose read or logout drops the setting fails this, tried by removing `verify` from the read alone and from the logout alone, in each mode; a Trust on First Use instance that fails on a self-signed vCenter fails this.
 - T-ADP-028c (anywhere, automated by `test_no_hardcoded_tls_bypass_in_the_code` in `Management Pack/tests/test_tls.py`): no code turns certificate checking off outside the chosen modes.
+
+## Resource pool performance
+
+### R-ADP-029 Each resource pool has a Resource Pool Performance, the average of its VMs
+
+Why: Agent E2's Performance Level 1 file says the Resource pool box has a score and names none, and the adapter publishes none. A pool shares out the demand of its VMs and has no contention of its own, so its score is the contention of its VMs, as the Tier score is the average of the Tier's VMs. The VM Performance Score is used, not the VM Guest OS KPI, because a VM without VMware Tools has a VM Performance Score and no Guest OS score, so the pool then still counts it.
+
+Source: DESIGN-2; the author, 2026-12-22, recorded in the workspace's [2026-12-22-resource-pool-performance.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-resource-pool-performance.md): "No metric yet. We need to build. Use the average performance of VMs. Update PCM Adapter accordingly."; R-E2-063 in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md); R-ADP-018.
+
+Milestone: M8.
+
+- Given a resource pool of a vCenter, with VMs in it and in its child pools
+- When a collection cycle runs
+- Then the pool carries `vCommunity|Resource Pool|Resource Pool Performance`, a 0 to 100 % metric, equal to the average of the `vCommunity|VM Performance|VM Performance Score` of those VMs, each VM counted once
+- And a VM with no current score (powered off, or its score older than two cycles) is left out of the average
+- And a pool with no VM that has a score gets no value, and never 0
+- And when the VMs of any pool cannot be read, no pool value is published that cycle, so no value is built from part of the pools (R-ADP-018)
+- And the value uses the scores of the last cycle, as the Tier score does
+- And the definition declares the metric on the Resource Pool object type with the unit percent, and the metric page in the documentation says how it is calculated and where it is limited
+
+Test scenarios:
+- T-ADP-029a (anywhere, automated by `Management Pack/tests/test_resource_pool_performance.py` (new)): a pool with two VMs scoring 90 and 70 gets 80; a VM without a score is left out. A build that averages over all VMs of the cluster fails this.
+- T-ADP-029b (anywhere, automated by the same file): a pool with a child pool counts the child's VMs, and a VM reachable through two paths is counted once.
+- T-ADP-029c (anywhere, automated by the same file): a pool with no scored VM publishes nothing, and a failed relationship read publishes nothing for any pool. A build that publishes 0 fails this.
+- T-ADP-029d (anywhere, automated by `Management Pack/tests/test_declared_keys.py`): the declared keys of the Resource Pool object type equal the published keys.
+- T-ADP-029e (lab, run by hand in M8's lab session, with the live validation of R-ADP-023): install and validate; for a sampled pool, the published value equals the average of the VM Performance Scores of its VMs, read from VCF Operations.

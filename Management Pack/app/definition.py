@@ -20,6 +20,7 @@ from metrics.world import cluster_summary_metrics, availability_summary_metrics,
 from metrics.world import port_group_counts, vm_tools_counts
 from metrics.vcenter import vcenter_port_groups, vcenter_availability
 from metrics.container import business_app_performance
+from metrics.resource_pool import resource_pool_performance
 from metrics.datacenter import datacenter_network_degradation
 from utils import collection_health
 from utils import guest_http
@@ -595,6 +596,14 @@ def get_adapter_definition() -> AdapterDefinition:
             vCommunity = container_object.define_group("vCommunity", "vCommunity")
             group = vCommunity.define_group(business_app_performance.GROUP, business_app_performance.GROUP)
             group.define_metric(metric, metric, unit=Units.RATIO.PERCENT)
+
+        # Resource Pool Performance on the resource pools of the vCenter, in percent: see
+        # metrics/resource_pool/resource_pool_performance.py.
+        resourcePool = definition.define_object_type("Resource Pool", "Resource Pool")
+        resourcePoolGroup = resourcePool.define_group("vCommunity", "vCommunity").define_group(
+            resource_pool_performance.GROUP, resource_pool_performance.GROUP)
+        resourcePoolGroup.define_metric(resource_pool_performance.METRIC, resource_pool_performance.METRIC,
+                                        unit=Units.RATIO.PERCENT)
 
         # Datacenter: the number of hosts with Network Speed Degradation.
         datacenter = definition.define_object_type("Datacenter", "Datacenter")
