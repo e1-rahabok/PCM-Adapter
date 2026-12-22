@@ -20,6 +20,7 @@ How each metric and KPI is calculated is in [Metrics](metrics/README.md).
 - [Content Library](#content-library)
 - [Library Item](#library-item)
 - [VM Template](#vm-template)
+- [Resource Pool](#resource-pool)
 - [Business Application objects](#business-application-objects)
 - [Events](#events)
 - [Super metrics replaced by built-in metrics](#super-metrics-replaced-by-built-in-metrics)
@@ -358,6 +359,12 @@ A virtual machine marked as a template in vCenter. The adapter creates this obje
 | Property | `vCommunity\|VM Template\|Datastore` | The datastores that hold the template's disks. |
 | Property | `vCommunity\|VM Template\|VM Folder` | The folder the template is in. |
 | Metric | `vCommunity\|VM Template\|Disk Used (GB)` | The disk space the template uses. |
+
+---
+
+## Resource Pool
+
+- Metric `vCommunity|Resource Pool|Resource Pool Performance`: the average VM Performance Score of the VMs in the pool and its child pools, 0 to 100 %. Not published when no VM has a score. See [Resource Pool Performance](metrics/resource-pool-performance.md).
 
 ---
 

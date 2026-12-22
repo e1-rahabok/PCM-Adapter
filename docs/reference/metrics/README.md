@@ -19,6 +19,7 @@ Other metrics:
 - [Operational Availability](operational-availability.md)
 - [VM Shares](vm-shares.md)
 - [Business Application Performance](business-application-performance.md)
+- [Resource Pool Performance](resource-pool-performance.md)
 - [vSphere World Cluster Metrics](vsphere-world-metrics.md)
 
 How every KPI scores and combines its sub-metrics is in [KPI Scoring Models](../../concepts/kpi-scoring-models.md#kpi-scoring-rules). The source tables of the KPI limits are in [formula/](formula/).

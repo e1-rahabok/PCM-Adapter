@@ -38,6 +38,7 @@ from collectors.datastore.collectDatastoreData import collect_datastore_data
 from collectors.vcenter.collectvCenterData import collect_vcenter_data
 from collectors.world.collectWorldData import collect_world_data
 from metrics.container.business_app_performance import collect_business_applications
+from metrics.resource_pool.resource_pool_performance import collect_resource_pool_performance
 from collectors.datacenter.collectDatacenterData import collect_datacenter_data
 from collectors.library.collectLibraryData import run_library_collection
 from metrics.cluster import cluster_risk_metrics, periodic_cluster_check
@@ -359,6 +360,9 @@ def _run_object_jobs(
 
         # 9. Business Applications: Tier, Business Application and Enterprise performance, on the Container objects.
         submit("collect_business_applications", collect_business_applications, client, result)
+
+        # 10. Resource Pool Performance, on the resource pools of the vCenter.
+        submit("collect_resource_pool_performance", collect_resource_pool_performance, client, result)
 
         for future in concurrent.futures.as_completed(jobs):
             name = jobs[future]

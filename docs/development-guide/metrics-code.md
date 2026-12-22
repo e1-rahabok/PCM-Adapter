@@ -48,6 +48,7 @@ Each KPI's source limits are shown on its page under [Reference](../reference/me
 | `host/host_network_speed.py` | Network Speed Degradation per host, and the degraded-host count. |
 | `host/host_bad_network_packets.py` | Bad network packets of one host, as a % of its packets. A row of Cluster Performance and ESXi Performance. |
 | `container/business_app_performance.py` | Tier, Business Application and Enterprise performance, on the Container objects. Reads the VM KPIs, the namespaces and the relationships from VCF Operations. Runs as its own job in `adapter.py`. See [Business Application Performance](../reference/metrics/business-application-performance.md). |
+| `resource_pool/resource_pool_performance.py` | Resource Pool Performance: the average VM Performance Score of the pool. See [its page](../reference/metrics/resource-pool-performance.md). |
 | `datacenter/datacenter_network_degradation.py` | Total Network Speed Degradation per Datacenter: the number of its hosts below 100 %. |
 | `vcenter/vcenter_availability.py` | Availability of one vCenter's hosts and clusters, read together. Publishes the vCenter's Worst Cluster Operational Availability. |
 | `vcenter/vcenter_network_speed.py` | Network speeds of one vCenter's hosts, and their count per Datacenter. |

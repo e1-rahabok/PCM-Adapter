@@ -49,6 +49,7 @@ DECLARED_ON = {
     (VMWARE, "VMwareAdapter Instance"): "vCenter",
     (VMWARE, "vSphere World"): "vSphere World",
     (VMWARE, "Datacenter"): "Datacenter",
+    (VMWARE, "ResourcePool"): "Resource Pool",
     **{(bap.CONTAINER_ADAPTER_KIND, kind): kind for kind, _, _ in bap.DEFINED_ON},
     **{(constants.ADAPTER_KIND, kind): kind for kind in ("Content Library", "Library Item", "VM Template")},
 }
@@ -207,7 +208,8 @@ def vcf_operations(old_keys):
         vmware("template-1", "VirtualMachine", "tpl-ubuntu", "vm-103",
                properties={**vm_properties, "summary|runtime|powerState": "Powered Off"}),
         vmware("ds-1", "Datastore", "datastore-01", "datastore-1"),
-        vmware("rp-1", "ResourcePool", "pool-1", "resgroup-1", parents=[("ClusterComputeResource", "cluster-1")]),
+        vmware("rp-1", "ResourcePool", "pool-1", "resgroup-1", parents=[("ClusterComputeResource", "cluster-1")],
+               children=[("VirtualMachine", "vm-1"), ("VirtualMachine", "vm-2")]),
         vmware("rp-2", "ResourcePool", "pool-2", "resgroup-2", parents=[("ResourcePool", "rp-1")]),
         FakeResource("ent-1", bap.CONTAINER_ADAPTER_KIND, bap.ENTERPRISE_KIND, "Enterprise",
                      children=[(bap.APPLICATION_KIND, "app-1")]),
