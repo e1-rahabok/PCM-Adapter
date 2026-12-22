@@ -13,7 +13,7 @@ Published as a metric on each resource pool of the vCenter.
 - **Key:** `vCommunity|Resource Pool|Resource Pool Performance`, on the resource pool.
 - **Calculation:** the average [VM Performance Score](vm-performance.md) of the VMs in the pool and in its child pools.
 - **Which VMs.** The VMs directly in the pool and the VMs of every pool below it, each counted once. The structure is read from VCF Operations: a pool is the parent of its VMs and of its child pools.
-- **Which score.** The VM Performance Score, not the [VM Guest OS KPI](vm-performance.md#vm-guest-os-kpi). A VM without VMware Tools has a VM Performance Score and no Guest OS score, and the pool still counts it.
+- **Which score.** The VM Performance Score. A VM without VMware Tools has this score and no Guest OS score, so the pool still counts it. The [VM Guest OS KPI](vm-performance.md#vm-guest-os-kpi) is left out for that reason.
 - **Why an average.** The pool has no contention of its own, so the average of its VMs is its performance.
 
 The VCF vCommunity Adapter reads the resource pools of every vCenter adapter instance.

@@ -512,7 +512,7 @@ Test scenarios:
 
 ### R-ADP-029 Each resource pool has a Resource Pool Performance, the average of its VMs
 
-Why: Agent E2's Performance Level 1 file says the Resource pool box has a score and names none, and the adapter publishes none. A pool shares out the demand of its VMs and has no contention of its own, so its score is the contention of its VMs, as the Tier score is the average of the Tier's VMs. The VM Performance Score is used, not the VM Guest OS KPI, because a VM without VMware Tools has a VM Performance Score and no Guest OS score, so the pool then still counts it.
+Why: Agent E2's Performance Level 1 file says the Resource pool box has a score and names none, and the adapter publishes none. A pool shares out the demand of its VMs and has no contention of its own, so its score is the contention of its VMs, as the Tier score is the average of the Tier's VMs. The VM Performance Score is the input and the VM Guest OS KPI is left out, because a VM without VMware Tools has a VM Performance Score and no Guest OS score, so the pool then still counts it.
 
 Source: DESIGN-2; the author, 2026-12-22, recorded in the workspace's [2026-12-22-resource-pool-performance.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-resource-pool-performance.md): "No metric yet. We need to build. Use the average performance of VMs. Update PCM Adapter accordingly."; R-E2-063 in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md); R-ADP-018.
 
