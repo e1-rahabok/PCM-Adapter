@@ -1,11 +1,11 @@
 #  Copyright 2026 VCF Operations vCommunity Management Pack
 """Business Application performance, on the Container objects: Tier, Business Application and Enterprise.
 
-Three 0-100 % metrics, the calculations of the former super metrics, now in code:
+Three 0-100 % metrics. The rules are Agent E2's (sp5-framework/performance/business-application-kpi):
 
     Tier Performance                  average of the VM Guest OS KPI of the Tier's VMs
-    Business Application Performance  the higher of two values: the Performance of its K8S Namespaces, and the
-                                      lowest Tier Performance of its Tiers
+    Business Application Performance  the worst part: the lowest of the Performance of its K8S Namespaces and the
+                                      Tier Performance of its Tiers
     Business Applications Performance average of the Business Applications of the Enterprise
 
 A value is published only when it has data. A Tier whose VMs have no VM Guest OS KPI (all powered off, or no data)
@@ -58,14 +58,12 @@ def tier_performance(vm_kpis: List[float]) -> Optional[float]:
 
 
 def application_performance(namespace_values: List[float], tier_values: List[float]) -> Optional[float]:
-    """The higher of the namespace values, and the lowest tier value. A part with no value is left out.
-    None when neither part has a value."""
-    candidates = list(namespace_values)
-    if tier_values:
-        candidates.append(min(tier_values))
-    if not candidates:
+    """The worst part of the application: the lowest of its namespace values and its tier values (R-ADP-030).
+    A part with no value is left out. None when no part has a value."""
+    parts = namespace_values + tier_values
+    if not parts:
         return None
-    return round(max(candidates), 2)
+    return round(min(parts), 2)
 
 
 def enterprise_performance(application_values: List[float]) -> Optional[float]:

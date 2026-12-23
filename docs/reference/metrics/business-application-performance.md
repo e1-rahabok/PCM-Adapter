@@ -13,7 +13,7 @@ Published as metrics on the Container objects, in the group `vCommunity|Business
 | Metric | On object | Calculation |
 | :--- | :--- | :--- |
 | `vCommunity\|Business Application\|Tier Performance` | Tier | The average [VM Guest OS KPI](vm-performance.md#vm-guest-os-kpi) of the Tier's VMs. |
-| `vCommunity\|Business Application\|Business Application Performance` | Business Application (BusinessService) | The highest of these values: the **Performance** of each of its K8S Namespaces, and the **lowest Tier Performance** of its Tiers. |
+| `vCommunity\|Business Application\|Business Application Performance` | Business Application (BusinessService) | The lowest of these values: the **Performance** of each of its K8S Namespaces, and the **Tier Performance** of each of its Tiers. |
 | `vCommunity\|Business Application\|Business Applications Performance` | Enterprise | The average of the Business Applications of the Enterprise. |
 
 The structure is read from VCF Operations: a Business Application is the parent of its Tiers, and a Tier is the parent of its VMs. The K8S Namespaces of a Business Application are those within two levels below it, as in the super metric.

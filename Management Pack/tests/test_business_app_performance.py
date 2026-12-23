@@ -93,9 +93,10 @@ def test_tier_with_no_vm_kpi_has_no_value():
     assert bap.tier_performance([]) is None
 
 
-def test_application_is_the_higher_of_namespace_and_lowest_tier():
-    assert bap.application_performance([90.0], [70.0, 80.0]) == 90.0
-    assert bap.application_performance([50.0], [70.0, 80.0]) == 70.0
+def test_application_is_the_worst_of_its_namespaces_and_tiers():
+    assert bap.application_performance([90.0], [70.0, 80.0]) == 70.0
+    assert bap.application_performance([50.0], [70.0, 80.0]) == 50.0
+    assert bap.application_performance([90.0, 40.0], [70.0]) == 40.0
 
 
 def test_application_uses_the_parts_that_have_a_value():
@@ -120,9 +121,9 @@ def lab():
     """Two Business Applications under one Enterprise. AI has a namespace; Bank has none.
 
     LLM: VMs with KPIs 80 and 60, so 70. Web: its only VM has no KPI, so it has no value.
-    AI: namespace 90, tiers LLM (70) and Web (no value), so 90.
+    AI: namespace 50, tiers LLM (70) and Web (no value), so 50.
     Bank: no namespace, tier LLM (70), so 70.
-    Enterprise: AI and Bank, so 80.
+    Enterprise: AI and Bank, so 60.
     """
     fake = FakeSuiteApi(
         objects={
@@ -141,7 +142,7 @@ def lab():
             "vm1": {bap.VM_KPI_STAT: 80.0},
             "vm2": {bap.VM_KPI_STAT: 60.0},
             "vm3": {},
-            "ns-ai": {bap.NAMESPACE_STAT: 90.0},
+            "ns-ai": {bap.NAMESPACE_STAT: 50.0},
         },
     )
     return fake
@@ -151,9 +152,9 @@ def test_lab_publishes_tier_application_and_enterprise_values():
     result = CollectResult()
     bap.collect_business_applications(lab(), result)
     assert metric_on(result, "LLM", KEY_TIER) == 70.0
-    assert metric_on(result, "AI", KEY_APP) == 90.0
+    assert metric_on(result, "AI", KEY_APP) == 50.0
     assert metric_on(result, "Internet Banking", KEY_APP) == 70.0
-    assert metric_on(result, "Enterprise", KEY_ENTERPRISE) == 80.0
+    assert metric_on(result, "Enterprise", KEY_ENTERPRISE) == 60.0
 
 
 def test_a_tier_without_vm_kpi_publishes_nothing():
@@ -172,6 +173,14 @@ def test_a_namespace_is_found_within_two_levels():
     result = CollectResult()
     bap.collect_business_applications(fake, result)
     assert metric_on(result, "AI", KEY_APP) == 65.0
+
+
+def test_a_good_namespace_does_not_hide_a_slow_tier():
+    fake = lab()
+    fake.stats["ns-ai"] = {bap.NAMESPACE_STAT: 90.0}
+    result = CollectResult()
+    bap.collect_business_applications(fake, result)
+    assert metric_on(result, "AI", KEY_APP) == 70.0
 
 
 def test_a_failed_relationship_read_publishes_no_application_or_enterprise_value():
