@@ -25,7 +25,7 @@ Code: one file per object type: [host](../../../Management%20Pack/app/metrics/ho
 
 | Object | Metric | Calculation |
 | :--- | :--- | :--- |
-| ESXi host | `vCommunity\|Availability\|ESXi Host Operational Availability` | 25 points for each condition met: powered on, connected, not in maintenance, not in quarantine. So 0, 25, 50, 75 or 100 %. Published only on hosts that vCenter reports as connected. |
+| ESXi host | `vCommunity\|Availability\|ESXi Host Operational Availability` | 0 % when the host is not powered on. A powered-on host gets 25 points for that, and 25 more for each other condition met: connected, not in maintenance, not in quarantine. So 0, 25, 50, 75 or 100 %. Published only on hosts that vCenter reports as connected. |
 | Cluster | `vCommunity\|Availability\|Cluster Operational Availability` | `min(100, (sum of the host values − the k lowest host values) ÷ (N − k))` |
 | vCenter | `vCommunity\|Availability\|Worst Cluster Operational Availability` | The lowest Cluster Operational Availability of the clusters of this vCenter. Calculated in the same cycle, so it is current. |
 | vSphere World | `vCommunity\|Availability\|Worst Cluster Operational Availability` | The lowest Cluster Operational Availability of all clusters, across all vCenters. |
@@ -39,6 +39,8 @@ Code: one file per object type: [host](../../../Management%20Pack/app/metrics/ho
 | Connected | `runtime\|connectionState` (property) | `connected` |
 | Not in maintenance | `runtime\|maintenanceState` (property) | `notInMaintenance` |
 | Not in quarantine | `runtime\|quarantineState` (property) | `notInQuarantine` |
+
+The other three conditions count only on a powered-on host, because a powered-off host can run no VM. A host with no `sys|poweredOn` value from the last 10 minutes counts as not powered on, so it is 0 %.
 
 Hardware redundancy is not part of the score.
 
@@ -80,5 +82,6 @@ The tests in [`Management Pack/tests/test_operational_availability.py`](../../..
 | One host was always set aside: a healthy N+0 cluster of 4 hosts showed 75 %, and a healthy single host 0 %. | k hosts are set aside, where k is the HA failover level. N+0 sets none aside. |
 | Only one host was set aside, whatever the failover level (N+2 or more). | k hosts are set aside for N+k. |
 | No value when the cluster had no HA failover level. | Counted as N+0. |
+| 25 points for each condition on its own, so a powered-off host could show 75 %. | A host that is not powered on is 0 %. |
 
 The super metric "Worst Cluster Operational Availability" on Custom Datacenter is no longer provided.

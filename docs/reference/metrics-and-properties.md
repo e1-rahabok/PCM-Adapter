@@ -98,7 +98,7 @@ How each metric and KPI is calculated is in [Metrics](metrics/README.md).
 | Type | Key | Description |
 | :--- | :--- | :--- |
 | Metric | `vCommunity\|Network\|Network Speed Degradation` | Actual NIC speed as a % of the configured speed, over the physical NICs that can be compared. 100 % means no degradation. See [Network Speed Degradation](metrics/network-speed-degradation.md#known-limitations). |
-| Metric | `vCommunity\|Availability\|ESXi Host Operational Availability` | 25 % each for powered on, connected, not in maintenance and not in quarantine. Published only for hosts that vCenter reports as connected. See [Operational Availability](metrics/operational-availability.md#known-limitations). |
+| Metric | `vCommunity\|Availability\|ESXi Host Operational Availability` | 0 % when not powered on; else 25 % each for powered on, connected, not in maintenance and not in quarantine. Published only for hosts that vCenter reports as connected. See [Operational Availability](metrics/operational-availability.md#known-limitations). |
 | Metric | `vCommunity\|ESXi Performance\|ESXi Performance Score` | KPI, 0 to 100 %, from the 9 sub-metrics below. 100 is best. See [ESXi Performance](metrics/esxi-performance.md). |
 | Metric | `vCommunity\|ESXi Performance\|Worst VM CPU Ready` | The highest 20-second peak CPU Ready (%) of the powered-on VMs on the host. Shown as Worst peak vCPU Ready among VMs on the host. |
 | Metric | `vCommunity\|ESXi Performance\|Worst VM CPU Co-Stop` | The highest 20-second peak CPU Co-Stop (%) of the powered-on VMs on the host. Shown as Worst peak vCPU Co-stop among VMs on the host. |
