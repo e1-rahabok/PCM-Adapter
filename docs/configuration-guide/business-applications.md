@@ -16,7 +16,7 @@ The calculation is described in [Business Application Performance](../reference/
 
 - A Business Application is the parent of its tiers, and a tier is the parent of its VMs. The adapter reads these relationships from VCF Operations in every collection cycle.
 - **Tier Performance** is the average VM Guest OS KPI of the tier's VMs, so the VMs need the adapter's VM metrics. A tier whose VMs are all powered off gets no new value.
-- The **Business Application Performance** of an application is driven by its weakest tier, or by its Kubernetes namespaces when it has them.
+- The **Business Application Performance** of an application is the score of its weakest part: the lowest value among its tiers and its Kubernetes namespaces.
 - The adapter reads the memberships and never writes them, so the ones you set in the editor are kept. Versions before 0.7.3 removed them, see [Membership is kept](../reference/metrics/business-application-performance.md#membership-is-kept).
 - The values are calculated for every Business Application in VCF Operations, whichever vCenter its VMs run on. With several Adapter Instances, each one publishes the same values.
 
