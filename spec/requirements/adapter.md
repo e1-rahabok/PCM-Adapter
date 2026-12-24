@@ -559,7 +559,7 @@ Test scenarios:
 
 Why: the adapter gave 25 points to each condition on its own, so a powered-off host that still read as connected, not in maintenance and not in quarantine showed 75%. Agent E2 gives a powered-off host 0% ([availability.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/metrics/availability.md)), because it can run no VM.
 
-Source: DESIGN-2; the author, 2026-12-24, recorded in the workspace's [2026-12-23-agent-e2-is-the-source-of-truth.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md): "that's a bug. Show me the code"
+Source: DESIGN-2; the author, 2026-12-24, recorded in the workspace's [2026-12-23-agent-e2-is-the-source-of-truth.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md): "that's a bug. Show me the code".
 
 Milestone: M8.
 
