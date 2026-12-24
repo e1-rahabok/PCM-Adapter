@@ -1,8 +1,9 @@
 #  Copyright 2026 VCF Operations vCommunity Management Pack
 """ESXi Host Operational Availability (%, per host).
 
-25 points for each condition met: powered on, connected, not in maintenance, not in quarantine. So a host is 0, 25,
-50, 75 or 100 %. Hardware redundancy is not part of it: workloads can run fine on a host that has lost a redundant
+A host that is not powered on is 0 %: it can run no VM, whatever the other conditions say. A powered-on host gets 25
+points for that, and 25 more for each other condition met: connected, not in maintenance, not in quarantine. So a host
+is 0, 25, 50, 75 or 100 %. Hardware redundancy is not part of it: workloads can run fine on a host that has lost a redundant
 component.
 
 A host with no data counts as 0 %, not left out: leaving it out would make its cluster look better. When no host has
@@ -32,10 +33,11 @@ POINTS_PER_CONDITION = 25.0
 
 
 def host_availability(powered_on: Optional[float], properties: Dict[str, str]) -> float:
-    """0, 25, 50, 75 or 100. A condition with no data is not met."""
-    conditions_met = [powered_on == 1]
-    conditions_met += [properties.get(key) == value for key, value in HOST_CONDITIONS.items()]
-    return POINTS_PER_CONDITION * sum(conditions_met)
+    """0 when not powered on, else 25, 50, 75 or 100. A condition with no data is not met."""
+    if powered_on != 1:
+        return 0.0
+    other_conditions_met = sum(properties.get(key) == value for key, value in HOST_CONDITIONS.items())
+    return POINTS_PER_CONDITION * (1 + other_conditions_met)
 
 
 def read_host_availability(suite_api_client: SuiteApiClient, hosts: List[HostInfo]) -> Optional[Dict[str, float]]:

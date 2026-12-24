@@ -7,7 +7,7 @@ The pack keeps its identity: adapter kind `vCommunity`, display name "VCF vCommu
 ## Scope and conventions
 
 - **Area:** the management pack in VCF Operations, its build and lab tools, and its side of two contracts: [C1, the KPI definitions](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md#c1), and [C2, the KPI metric keys](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md#c2), both described in [contracts](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md#contracts).
-- **Milestones** ([ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md)): R-ADP-005 to R-ADP-008, R-ADP-010, R-ADP-011 and R-ADP-025 belong to M2, and R-ADP-018 to R-ADP-023, R-ADP-026, R-ADP-029 and R-ADP-030 to M8, the PCM live demo. R-ADP-019, R-ADP-020 and R-ADP-023 are needed before M8's first slice, the first live cluster in PCM. R-ADP-013 to R-ADP-017, the state codes, come after release 1.0 ([DESIGN-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md)). R-ADP-007 is needed before M8 goes past its first slice, when PCM also reads hosts, VMs and vCenter. R-ADP-024 depends on the new lab repository [lab-build](https://github.com/e1-rahabok/lab-build) and comes after release 1.0 ([SCOPE-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md)).
+- **Milestones** ([ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md)): R-ADP-005 to R-ADP-008, R-ADP-010, R-ADP-011 and R-ADP-025 belong to M2, and R-ADP-018 to R-ADP-023, R-ADP-026 and R-ADP-029 to R-ADP-031 to M8, the PCM live demo. R-ADP-019, R-ADP-020 and R-ADP-023 are needed before M8's first slice, the first live cluster in PCM. R-ADP-013 to R-ADP-017, the state codes, come after release 1.0 ([DESIGN-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md)). R-ADP-007 is needed before M8 goes past its first slice, when PCM also reads hosts, VMs and vCenter. R-ADP-024 depends on the new lab repository [lab-build](https://github.com/e1-rahabok/lab-build) and comes after release 1.0 ([SCOPE-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md)).
 - **Keys** start with `vCommunity|` ([CONSTRAINT-2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md)).
 - **The adapter may change anything.** No installed instance or upgrade path needs protecting: Q-WS-I4 and Q-WS-2 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md), recorded as SCOPE-7 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md), with CONSTRAINT-2 for the identity the pack keeps.
 - **How lab scenarios run.** From the author's laptop over VPN, with the repository's own tools ([tools/README.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/README.md)): [build.ps1](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/build/build.ps1), [install.ps1](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/install/install.ps1), [restart.ps1](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/restart/restart.ps1), then one collection cycle, then [validate.ps1](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/validate/validate.ps1). This sequence is called "install and validate" below. The live validation checks the build installed on the lab, so a lab scenario passes only after that build is installed ([validate.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/validate/validate.md#L12)).
@@ -554,3 +554,23 @@ Test scenarios:
 - T-ADP-030a (anywhere, automated by `Management Pack/tests/test_business_app_performance.py`): a namespace at 90 and a tier at 70 give 70; a namespace at 50 and a tier at 70 give 50. A build that takes the highest value fails this.
 - T-ADP-030b (anywhere, automated by the same file): a tier without a value is left out, and an application with no value publishes nothing.
 - T-ADP-030c (lab, run by hand in M8's lab session, with the live validation of R-ADP-023): install and validate; for one application with a namespace and a tier, the published value equals the lower of the two values read from VCF Operations.
+
+### R-ADP-031 A host that is not powered on is 0% available
+
+Why: the adapter gave 25 points to each condition on its own, so a powered-off host that still read as connected, not in maintenance and not in quarantine showed 75%. Agent E2 gives a powered-off host 0% ([availability.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/metrics/availability.md)), because it can run no VM.
+
+Source: DESIGN-2; the author, 2026-12-24, recorded in the workspace's [2026-12-23-agent-e2-is-the-source-of-truth.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md): "that's a bug. Show me the code".
+
+Milestone: M8.
+
+- Given an ESXi host
+- When a collection cycle scores its Operational Availability
+- Then a host that is not powered on is 0%, whatever the other three conditions are
+- And a host with no power state from the last 10 minutes is 0%
+- And a powered-on host is 25%, plus 25% each for connected, not in maintenance and not in quarantine
+- And its cluster counts it with that value
+
+Test scenarios:
+- T-ADP-031a (anywhere, automated by `Management Pack/tests/test_operational_availability.py`): a powered-off host with the other three conditions met is 0; a build that adds the conditions on their own gives 75 and fails.
+- T-ADP-031b (anywhere, automated by the same file): a cluster of two hosts without a spare host, one powered off, is 50.
+- T-ADP-031c (lab, run by hand in M8's lab session, with the live validation of R-ADP-023): run only if a host in the lab is already powered off, and never power one off for it. Install and validate; the cluster value counts that host as 0%. With no powered-off host, report the test as not run.

@@ -32,7 +32,19 @@ def test_a_disconnected_host_is_not_connected():
 
 def test_each_condition_is_worth_25():
     assert ha.host_availability(1.0, {**UP, "runtime|maintenanceState": "inMaintenance"}) == 75.0
-    assert ha.host_availability(0.0, {**UP, "runtime|connectionState": "notResponding"}) == 50.0
+    assert ha.host_availability(1.0, {**UP, "runtime|maintenanceState": "inMaintenance",
+                                      "runtime|connectionState": "notResponding"}) == 50.0
+    assert ha.host_availability(1.0, {}) == 25.0
+
+
+def test_a_powered_off_host_is_0_whatever_the_other_conditions():
+    # Properties keep their last value, so a powered-off host can still read as connected.
+    assert ha.host_availability(0.0, UP) == 0.0
+    assert ha.host_availability(0.0, {**UP, "runtime|connectionState": "notResponding"}) == 0.0
+
+
+def test_a_host_with_no_current_power_stat_is_0():
+    assert ha.host_availability(None, UP) == 0.0
 
 
 def test_a_host_with_no_data_is_0():
@@ -107,6 +119,16 @@ def test_reads_hosts_and_clusters_of_one_vcenter():
     # N+1 with 2 hosts: (175 - 75) / 1. The failover level was stored as a property.
     assert values.by_cluster == {"Cluster A": 100.0}
     assert values.worst_cluster() == 100.0
+
+
+def test_a_powered_off_host_lowers_its_cluster_as_a_host_at_0():
+    api = vcenter()
+    api.samples["h2"] = {ha.HOST_POWERED_ON: [0.0]}
+    api.properties["h2"] = {inv.HOST_PARENT_CLUSTER: "Cluster A", **UP}
+    api.properties["c1"] = {inv.CLUSTER_FAILOVER_LEVEL: "0"}
+    values = va.read_operational_availability(api, "adapter-1")
+    assert values.by_host == {"h1": 100.0, "h2": 0.0}
+    assert values.by_cluster == {"Cluster A": 50.0}
 
 
 def test_failed_requests_publish_nothing_instead_of_0():
