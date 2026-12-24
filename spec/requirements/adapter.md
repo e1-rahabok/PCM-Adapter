@@ -559,7 +559,7 @@ Test scenarios:
 
 Why: the adapter gave 25 points to each condition on its own, so a powered-off host that still read as connected, not in maintenance and not in quarantine showed 75%. Agent E2 gives a powered-off host 0% ([availability.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/metrics/availability.md)), because it can run no VM.
 
-Source: DESIGN-2; the author, 2026-12-24, recorded in the workspace's [2026-12-23-agent-e2-is-the-source-of-truth.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md): "that's a bug."
+Source: DESIGN-2; the author, 2026-12-24, recorded in the workspace's [2026-12-23-agent-e2-is-the-source-of-truth.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md): "that's a bug. Show me the code"
 
 Milestone: M8.
 
@@ -573,4 +573,4 @@ Milestone: M8.
 Test scenarios:
 - T-ADP-031a (anywhere, automated by `Management Pack/tests/test_operational_availability.py`): a powered-off host with the other three conditions met is 0; a build that adds the conditions on their own gives 75 and fails.
 - T-ADP-031b (anywhere, automated by the same file): a cluster of two hosts without a spare host, one powered off, is 50.
-- T-ADP-031c (lab, run by hand in M8's lab session, with the live validation of R-ADP-023): install and validate; when the lab has a powered-off host, its cluster value counts it as 0%. No host is powered off for this test.
+- T-ADP-031c (lab, run by hand in M8's lab session, with the live validation of R-ADP-023): run only if a host in the lab is already powered off, and never power one off for it. Install and validate; the cluster value counts that host as 0%. With no powered-off host, report the test as not run.
