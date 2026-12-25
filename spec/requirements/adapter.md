@@ -154,7 +154,7 @@ Source: Q-WS-15 in [round 1](https://github.com/e1-rahabok/private-cloud-workspa
 
 Test scenarios:
 - T-ADP-010a (anywhere, automated by [contract-checks/kpi_definitions.py](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/contract-checks/kpi_definitions.py), extended to the `score` sections): expect the adapter's `RED_BELOW`, `ORANGE_BELOW` and `YELLOW_BELOW` to equal each catalog score row, after the "higher is worse" flip. A KPI with no score row in the catalog fails.
-- T-ADP-010b (anywhere, automated by the existing tests `test_bands` and `test_a_value_on_a_limit_belongs_to_the_better_band` in [test_periodic_cluster_check.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/tests/test_periodic_cluster_check.py#L84)): expect them to pass.
+- T-ADP-010b (anywhere, automated by the existing tests `test_bands` and `test_a_value_on_a_limit_belongs_to_the_worse_band` in [test_periodic_cluster_check.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/tests/test_periodic_cluster_check.py#L84)): expect them to pass.
 
 ### R-ADP-011 The closure levels equal the catalog's
 

@@ -88,11 +88,14 @@ def test_bands():
     assert [pc.band(value, True) for value in (90.0, 70.0, 40.0, 10.0)] == ["red", "orange", "yellow", "green"]
 
 
-def test_a_value_on_a_limit_belongs_to_the_better_band():
-    assert pc.band(25.0, False) == "orange"     # Performance 25 is not red
-    assert pc.band(75.0, True) == "orange"      # Risk 75 is not red
-    assert pc.band(50.0, False) == "yellow"
-    assert pc.band(50.0, True) == "yellow"
+def test_a_value_on_a_limit_belongs_to_the_worse_band():
+    # Performance, higher is better: 75 is yellow, 50 is orange, 25 is red.
+    assert [pc.band(value, False) for value in (75.0, 50.0, 25.0)] == ["yellow", "orange", "red"]
+    # Risk and Consumption, higher is worse: 25 is yellow, 50 is orange, 75 is red.
+    assert [pc.band(value, True) for value in (25.0, 50.0, 75.0)] == ["yellow", "orange", "red"]
+    # Just inside the better band.
+    assert pc.band(75.01, False) == "green"
+    assert pc.band(24.99, True) == "green"
 
 
 def test_closure_levels_sit_inside_the_display_bands():

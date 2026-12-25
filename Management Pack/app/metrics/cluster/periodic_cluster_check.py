@@ -93,7 +93,8 @@ INPUTS = [
 ]
 
 # The bands of every KPI, on its health: the value itself when higher is better, 100 minus it when higher is
-# worse. A value on a limit belongs to the better band: Performance of exactly 25 is orange, not red.
+# worse. A value on a limit belongs to the worse band, as in Agent E2 and in kpi_score: Performance of exactly 75 is yellow,
+# of exactly 25 is red.
 RED_BELOW = 25.0
 ORANGE_BELOW = 50.0
 YELLOW_BELOW = 75.0
@@ -239,13 +240,13 @@ def worst(samples: List[float], worst_percent: int, higher_is_worse: bool) -> Op
 
 
 def band(value: float, higher_is_worse: bool) -> str:
-    """"green", "yellow", "orange" or "red", by the KPI bands on the value's health (RED_BELOW and above)."""
+    """"green", "yellow", "orange" or "red", by the KPI bands on the value's health (a health on a limit is in the worse band)."""
     health = 100.0 - value if higher_is_worse else value
-    if health < RED_BELOW:
+    if health <= RED_BELOW:
         return "red"
-    if health < ORANGE_BELOW:
+    if health <= ORANGE_BELOW:
         return "orange"
-    if health < YELLOW_BELOW:
+    if health <= YELLOW_BELOW:
         return "yellow"
     return "green"
 

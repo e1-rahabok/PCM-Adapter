@@ -78,6 +78,8 @@ Each of the three values has the color of its KPI band. This is the color shown 
 | Orange | 25 – 50 | 50 – 75 |
 | **Red** | **0 – 25** | **75 – 100** |
 
+A value on a limit is in the worse band: Cluster Performance of exactly 75 is yellow and of exactly 25 is red; Cluster Risk or Cluster Consumption of exactly 25 is yellow and of exactly 75 is red. Agent E2 and the KPI scores use the same rule.
+
 Closing a cluster needs more than a value just across a band limit. The closure levels sit inside the bands, so a value must be clearly red or clearly orange:
 
 | Closure level | Cluster Performance | Cluster Risk, Cluster Consumption |
