@@ -15,7 +15,7 @@ The project's rules are in [CLAUDE-PROJECT.md](CLAUDE-PROJECT.md), loaded with t
 7. Never commit or print a credential or a private address. Wait for the author before changing the lab, deleting data or spending US$10 or more. Use no model Fable 5.2, and Opus 5.5 only with the author's word. Checked by: the secret check and the address check.
 8. Text a person reads: plain words, no internal ID, code name, undefined abbreviation, slogan or "X, not Y". Replies to the author: bullets, short sentences, no thanks or apology. Checked by: the style check.
 9. Platform memory holds only pointers; every rule lives in a repository file. When work remains, end the session with the next prompt. Checked by: QA quotes the memory.
-10. Write each ruling of the author word for word into spec/author-input and the requirement or roadmap line it changes, before any thread acts on it; the architect re-reads spec/author-input for rulings on its subject before each hand-off; a thread told an unrecorded ruling sends it to the architect and waits. Checked by: QA compares each ruling with the spec.
+10. Write each ruling of the author into the requirement or roadmap line it changes, before any thread acts on it; keep no copy of the author's words and no dated history of rulings; a thread told a ruling that no line holds sends it to the architect and waits. Checked by: QA compares each ruling with the spec.
 
 ## Task files
 
