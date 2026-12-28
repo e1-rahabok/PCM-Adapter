@@ -1,6 +1,6 @@
 # VCF vCommunity Adapter requirements
 
-What [PCM-Adapter](https://github.com/e1-rahabok/PCM-Adapter) must do in release 1.0, written from the author's answers in [interview round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) and the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) and [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md). Short names and IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
+What [PCM-Adapter](https://github.com/e1-rahabok/PCM-Adapter) must do in release 1.0, written from the author's answers and the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) and [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md). Short names and IDs are explained in the [glossary](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md).
 
 The pack keeps its identity: adapter kind `vCommunity`, display name "VCF vCommunity Adapter" and key prefix `vCommunity|` ([CONSTRAINT-2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md)).
 
@@ -9,7 +9,7 @@ The pack keeps its identity: adapter kind `vCommunity`, display name "VCF vCommu
 - **Area:** the management pack in VCF Operations, its build and lab tools, and its side of two contracts: [C1, the KPI definitions](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md#c1), and [C2, the KPI metric keys](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/glossary.md#c2), both described in [contracts](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md#contracts).
 - **Milestones** ([ROADMAP.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/ROADMAP.md)): R-ADP-005 to R-ADP-008, R-ADP-010, R-ADP-011 and R-ADP-025 belong to M2, and R-ADP-018 to R-ADP-023, R-ADP-026 and R-ADP-029 to R-ADP-031 to M8, the PCM live demo. R-ADP-019, R-ADP-020 and R-ADP-023 are needed before M8's first slice, the first live cluster in PCM. R-ADP-013 to R-ADP-017, the state codes, come after release 1.0 ([DESIGN-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md)). R-ADP-007 is needed before M8 goes past its first slice, when PCM also reads hosts, VMs and vCenter. R-ADP-024 depends on the new lab repository [lab-build](https://github.com/e1-rahabok/lab-build) and comes after release 1.0 ([SCOPE-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md)).
 - **Keys** start with `vCommunity|` ([CONSTRAINT-2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md)).
-- **The adapter may change anything.** No installed instance or upgrade path needs protecting: Q-WS-I4 and Q-WS-2 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md), recorded as SCOPE-7 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md), with CONSTRAINT-2 for the identity the pack keeps.
+- **The adapter may change anything.** No installed instance or upgrade path needs protecting: Q-WS-I4 and Q-WS-2, recorded as SCOPE-7 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md), with CONSTRAINT-2 for the identity the pack keeps.
 - **How lab scenarios run.** From the author's laptop over VPN, with the repository's own tools ([tools/README.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/README.md)): [build.ps1](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/build/build.ps1), [install.ps1](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/install/install.ps1), [restart.ps1](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/restart/restart.ps1), then one collection cycle, then [validate.ps1](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/validate/validate.ps1). This sequence is called "install and validate" below. The live validation checks the build installed on the lab, so a lab scenario passes only after that build is installed ([validate.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/validate/validate.md#L12)).
 - **Test names marked "(new)"** do not exist yet. Each is written as part of its requirement.
 
@@ -45,7 +45,7 @@ Milestone: M2. The pack's identity names stay (CONSTRAINT-2): adapter kind `vCom
 
 Why: an old name sends a reader or a link to a repository that no longer exists.
 
-Source: Q-WS-3 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) ("agree": one pull request per repository, archive files left as they are); Q-WS-80 in [round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md) (the dated engineering reviews and the README's sentence about the vCommunity keep the old name).
+Source: Q-WS-3 ("agree": one pull request per repository, archive files left as they are); Q-WS-80 (the dated engineering reviews and the README's sentence about the vCommunity keep the old name).
 
 - Given the files git tracks in the PCM-Adapter repository, outside the dated engineering reviews and `spec/requirements/`, which names the old names and phrases to forbid them
 - When they are searched
@@ -81,7 +81,7 @@ Milestone: M2.
 
 Why: the author's knowledge names each metric in Agent E2's catalog, so a different label in VCF Operations shows the same part under two names.
 
-Source: Q-WS-1 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) ("For key, adapter is correct. For name, Agent E2 is correct."); Q-WS-89 in [round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md) (a key column in every catalog row); Q-WS-88 in [round 3](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-3.md) (the run queue is per vCPU); [SCOPE-7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); [DESIGN-2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md), Agent E2 as the source of domain knowledge.
+Source: Q-WS-1 ("For key, adapter is correct. For name, Agent E2 is correct."); Q-WS-89 (a key column in every catalog row); Q-WS-88 (the run queue is per vCPU); [SCOPE-7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); [DESIGN-2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md), Agent E2 as the source of domain knowledge.
 
 - Given a KPI row in any of the six KPI modules under [Management Pack/app/metrics](https://github.com/e1-rahabok/PCM-Adapter/tree/main/Management%20Pack/app/metrics)
 - When the adapter definition is built
@@ -101,7 +101,7 @@ Milestone: M2.
 
 Why: a key published but not declared, or declared but never published, makes the pack's list of metrics disagree with its data.
 
-Source: Q-WS-29 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) (its recommendation: fix issue [#85](https://github.com/e1-rahabok/PCM-Adapter/issues/85) before PCM reads host, VM and vCenter keys; the answer does not change that); the author on issue #85, 2026-11-28: "Verify against live instance."
+Source: Q-WS-29 (its recommendation: fix issue [#85](https://github.com/e1-rahabok/PCM-Adapter/issues/85) before PCM reads host, VM and vCenter keys; the answer does not change that); the author on issue #85, 2026-11-28: "Verify against live instance."
 
 - Given every object type the adapter publishes on: cluster, host, VM, datastore, vCenter, vSphere World, datacenter, and its own types
 - When the adapter definition is compared with what the collectors publish
@@ -119,7 +119,7 @@ Milestone: M2.
 
 Why: a sub-metric that reads another statistic than its name states gives a number the reader misjudges.
 
-Source: Q-WS-19 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) ("20-second. If a metric does not have the word peak, it's likely a 5-minute average."); Q-WS-81 in [round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md) (the catalog's interval is the rule); [SCOPE-7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); [ASSUMPTION-8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) (`net|droppedTxPct_max` is the 20-second peak of dropped TX packets, Q-WS-137 in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md)).
+Source: Q-WS-19 ("20-second. If a metric does not have the word peak, it's likely a 5-minute average."); Q-WS-81 (the catalog's interval is the rule); [SCOPE-7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); [ASSUMPTION-8](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) (`net|droppedTxPct_max` is the 20-second peak of dropped TX packets, Q-WS-137).
 
 - Given a KPI row whose catalog limits are given for the `20s` interval, a 20-second peak
 - When the adapter reads its input from VCF Operations
@@ -146,7 +146,7 @@ Milestone: M2.
 
 Why: PCM shows the adapter's bands, and Agent E2 explains them from the catalog; the two must match for the explanation to hold.
 
-Source: Q-WS-15 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) ("All their logic should come from Agent E2. PCM Adapter must implement the same."); [SCOPE-7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); DESIGN-4.
+Source: Q-WS-15 ("All their logic should come from Agent E2. PCM Adapter must implement the same."); [SCOPE-7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); DESIGN-4.
 
 - Given the catalog's score rows for Cluster Risk ([thresholds-risk.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/thresholds-risk.yaml#L23)) and Cluster Consumption ([thresholds-capacity.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/thresholds-capacity.yaml#L40)), and a score row for Cluster Performance that agent-e2 adds first (the catalog has none today)
 - When the adapter colours a KPI value, in `band()` of [periodic_cluster_check.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/cluster/periodic_cluster_check.py#L97)
@@ -162,7 +162,7 @@ Milestone: M2.
 
 Why: a cluster closes for business at the level the knowledge sets, and Agent E2 explains the verdict PCM shows (DESIGN-18).
 
-Source: Q-WS-15 and Q-WS-16 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) (Q-WS-16: "agree", one Cluster Risk level for every cluster); Q-WS-138 in [round 6](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-6.md) (both levels kept as Agent E2's practice; release 1.0 applies the production level to every cluster); SCOPE-7 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); DESIGN-18 in its [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md).
+Source: Q-WS-15 and Q-WS-16 (Q-WS-16: "agree", one Cluster Risk level for every cluster); Q-WS-138 (both levels kept as Agent E2's practice; release 1.0 applies the production level to every cluster); SCOPE-7 in the workspace's [brief](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); DESIGN-18 in its [system design](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md).
 
 - Given the catalog's Close for Business decisions in [thresholds-capacity.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/thresholds-capacity.yaml#L55)
 - When the Periodic Cluster Check decides Close for Business
@@ -206,7 +206,7 @@ Milestone: after release 1.0 ([DESIGN-17](https://github.com/e1-rahabok/private-
 
 Why: a blank row cannot tell the reader whether data is missing, not applicable or zero.
 
-Source: Q-WS-28 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) ("we should fix them in the PCM Adapter"); [SCOPE-7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) ("Data absent by design is made explicit by the adapter"); Q-WS-27 and [SCOPE-5](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) (PCM says "No data" when a value is stale).
+Source: Q-WS-28 ("we should fix them in the PCM Adapter"); [SCOPE-7](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) ("Data absent by design is made explicit by the adapter"); Q-WS-27 and [SCOPE-5](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) (PCM says "No data" when a value is stale).
 
 - Given an object with a KPI: a cluster, host or VM
 - When a collection cycle publishes that KPI
@@ -226,7 +226,7 @@ Milestone: after release 1.0 ([DESIGN-17](https://github.com/e1-rahabok/private-
 
 Why: the physical lab has no memory tiering (CONSTRAINT-7), and an empty tiering row must say why instead of looking broken.
 
-Source: Q-WS-28 and Q-WS-38 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) (Q-WS-38: "the physical host does not have memory tiering"); [SCOPE-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md), the lab-build decision.
+Source: Q-WS-28 and Q-WS-38 (Q-WS-38: "the physical host does not have memory tiering"); [SCOPE-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md), the lab-build decision.
 
 - Given a cluster where no host has an NVMe memory tier (`mem:NVMe|memory_tier_size` is 0 or missing)
 - When Cluster Risk and Cluster Consumption are published
@@ -243,7 +243,7 @@ Milestone: after release 1.0 ([DESIGN-17](https://github.com/e1-rahabok/private-
 
 Why: with the policy counters off, the bad packets row has no data, and the reader must know it is a setting, not a healthy network.
 
-Source: Q-WS-28 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md); the policy page [policy.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/docs/configuration-guide/policy.md#L7) (Total Packets Received and Transmitted are off by default).
+Source: Q-WS-28; the policy page [policy.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/docs/configuration-guide/policy.md#L7) (Total Packets Received and Transmitted are off by default).
 
 - Given hosts that report the dropped and error packet counters, but not `net|packetsRx_summation_sum` and `net|packetsTx_summation_sum` ([host_bad_network_packets.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/host/host_bad_network_packets.py#L20))
 - When Cluster Performance and ESXi Performance are published
@@ -260,7 +260,7 @@ Milestone: after release 1.0 ([DESIGN-17](https://github.com/e1-rahabok/private-
 
 Why: VM contention rows have nothing to measure without a powered-on VM, and a blank must not read as no contention.
 
-Source: Q-WS-28 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md).
+Source: Q-WS-28.
 
 - Given a cluster or host with no powered-on VM
 - When Cluster Performance or ESXi Performance is published
@@ -277,7 +277,7 @@ Milestone: after release 1.0 ([DESIGN-17](https://github.com/e1-rahabok/private-
 
 Why: a full cluster and a cluster with no running host both look like extreme values, and the reader needs to know which it is.
 
-Source: Q-WS-28 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md); the two cases in [cluster_consumption_metrics.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/cluster/cluster_consumption_metrics.py#L336).
+Source: Q-WS-28; the two cases in [cluster_consumption_metrics.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/cluster/cluster_consumption_metrics.py#L336).
 
 - Given a cluster whose hosts run, while HA and the buffer leave no usable capacity
 - When Cluster Consumption is published
@@ -294,7 +294,7 @@ Milestone: M8.
 
 Why: a value built from a partial read looks normal and is wrong (DESIGN-17).
 
-Source: Q-WS-28 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) (its evidence names issue [#60](https://github.com/e1-rahabok/PCM-Adapter/issues/60): values from partial reads look normal); DESIGN-17 (in release 1.0, without the state code).
+Source: Q-WS-28 (its evidence names issue [#60](https://github.com/e1-rahabok/PCM-Adapter/issues/60): values from partial reads look normal); DESIGN-17 (in release 1.0, without the state code).
 
 - Given a stats request that fails for one batch of objects ([ops_stats.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/utils/ops_stats.py#L155): "resources have no stats this cycle")
 - When a row aggregates over those objects, for example the worst VM of a cluster
@@ -317,7 +317,7 @@ Two other endpoints may give the declared keys with their names: `GET /suite-api
 
 Why: only a live read shows which keys VCF Operations really has, and a key missing from the expected set breaks PCM's page.
 
-Source: Q-WS-29 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) ("You will need to get from a live environment"); Q-WS-1 (key from the adapter, name from the catalog); DESIGN-17 (no state keys in release 1.0).
+Source: Q-WS-29 ("You will need to get from a live environment"); Q-WS-1 (key from the adapter, name from the catalog); DESIGN-17 (no state keys in release 1.0).
 
 - Given one lab cluster, one host and one VM, after one collection cycle of the new pack
 - When `GET /suite-api/api/resources/stats/latest?resourceId=<id>` is read for each, keeping the keys that start with `vCommunity|`
@@ -354,7 +354,7 @@ Linking a cluster to its instance takes three more steps:
 
 Why: PCM shows the periodic cluster check, and it must read the check's settings and window from the adapter, the only place they exist.
 
-Source: Q-WS-31 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) ("PCM gets from the PCM Adapter"); [SCOPE-5](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) (PCM shows what the VCF vCommunity Adapter publishes).
+Source: Q-WS-31 ("PCM gets from the PCM Adapter"); [SCOPE-5](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md) (PCM shows what the VCF vCommunity Adapter publishes).
 
 - Given a cluster collected by a VCF vCommunity Adapter instance
 - When a collection cycle runs
@@ -372,7 +372,7 @@ Test scenarios:
 
 Why: reading needs no right to change the lab, and the work stays read-only against VCF Operations (DESIGN-9).
 
-Source: Q-WS-40 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) ("agree": two DPAPI files in `$HOME\.secrets\`); [DESIGN-9](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md), the decision on lab credentials.
+Source: Q-WS-40 ("agree": two DPAPI files in `$HOME\.secrets\`); [DESIGN-9](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md), the decision on lab credentials.
 
 - Given the author's laptop, with the read-only VCF Operations login saved as the DPAPI file `$HOME\.secrets\vcf-ops-readonly.xml` (Q-WS-84; `Export-Clixml`, the format in [validate.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/tools/validate/validate.md#L24): `Url` and `Credential`)
 - When validate.ps1 or screenshot.ps1 runs with no `-SecretFile`
@@ -388,7 +388,7 @@ Test scenarios:
 
 Why: installing and restarting the pack need admin rights, kept in a file of their own so reading never uses them (DESIGN-9).
 
-Source: Q-WS-40 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md); [DESIGN-9](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md).
+Source: Q-WS-40; [DESIGN-9](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/design/system.md).
 
 - Given the admin login saved as the DPAPI file `$HOME\.secrets\vcf-ops-admin.xml` (Q-WS-84)
 - When install.ps1 or restart.ps1 runs with no `-SecretFile`
@@ -406,7 +406,7 @@ Test scenarios:
 
 Why: the adapter compares against values of power and maintenance state that no fake can confirm.
 
-Source: Q-WS-38 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) (lab facts to confirm before M8's first slice); issue [#2](https://github.com/e1-rahabok/PCM-Adapter/issues/2) ("Verify on a live system"); [SCOPE-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md).
+Source: Q-WS-38 (lab facts to confirm before M8's first slice); issue [#2](https://github.com/e1-rahabok/PCM-Adapter/issues/2) ("Verify on a live system"); [SCOPE-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md).
 
 - Given the lab VCF Operations
 - When a read-only script reads the lab hosts and VMs
@@ -441,7 +441,7 @@ Milestone: after release 1.0 ([SCOPE-17](https://github.com/e1-rahabok/private-c
 
 Why: the physical lab has no memory tiering (CONSTRAINT-7), so the tiering rows can be tested only on nested hosts.
 
-Source: Q-WS-38 in [round 1](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-1.md) ("Create the automatic build https://github.com/e1-rahabok/lab-build using Virtual ESXi"); [SCOPE-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); requirements in [lab-build.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/lab-build.md).
+Source: Q-WS-38 ("Create the automatic build https://github.com/e1-rahabok/lab-build using Virtual ESXi"); [SCOPE-17](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/brief.md); requirements in [lab-build.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/lab-build.md).
 
 Depends on lab-build: a cluster of nested ESXi hosts with an NVMe memory tier, monitored by the lab VCF Operations.
 
@@ -468,7 +468,7 @@ The value keys a cluster carries. After release 1.0, each row also gets a state 
 
 ## Questions for round two
 
-The questions on this file, with their decisions, are in the [interview, round 2](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/interview-round-2.md): Q-WS-72 to Q-WS-89. None is open.
+The questions on this file, with their decisions, are: Q-WS-72 to Q-WS-89. None is open.
 
 ### R-ADP-027 A new Adapter Instance checks the vCenter certificate
 
@@ -514,7 +514,7 @@ Test scenarios:
 
 Why: Agent E2's Performance Level 1 file says the Resource pool box has a score and names none, and the adapter publishes none. A pool shares out the demand of its VMs and has no contention of its own, so its score is the contention of its VMs, as the Tier score is the average of the Tier's VMs. The VM Performance Score is the input and the VM Guest OS KPI is left out, because a VM without VMware Tools has a VM Performance Score and no Guest OS score, so the pool then still counts it.
 
-Source: DESIGN-2; the author, 2026-12-22, recorded in the workspace's [2026-12-22-resource-pool-performance.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-22-resource-pool-performance.md): "No metric yet. We need to build. Use the average performance of VMs. Update PCM Adapter accordingly."; R-E2-064 in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md); R-ADP-018.
+Source: DESIGN-2; the author, 2026-12-22: "No metric yet. We need to build. Use the average performance of VMs. Update PCM Adapter accordingly."; R-E2-064 in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md); R-ADP-018.
 
 Milestone: M8.
 
@@ -540,7 +540,7 @@ Test scenarios:
 
 Why: the adapter took the highest value of the namespaces and the worst tier, so a good namespace hid a slow tier. The parts of an application work in sequence, so the slowest part sets the pace ([business-application-kpi.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/business-application-kpi.md)).
 
-Source: DESIGN-2; the author, 2026-12-23, recorded in the workspace's [2026-12-23-agent-e2-is-the-source-of-truth.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md): "yes it should be worst (K8 Namespace, VM Tier)".
+Source: DESIGN-2; the author, 2026-12-23: "yes it should be worst (K8 Namespace, VM Tier)".
 
 Milestone: M8.
 
@@ -559,7 +559,7 @@ Test scenarios:
 
 Why: the adapter gave 25 points to each condition on its own, so a powered-off host that still read as connected, not in maintenance and not in quarantine showed 75%. Agent E2 gives a powered-off host 0% ([availability.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/metrics/availability.md)), because it can run no VM.
 
-Source: DESIGN-2; the author, 2026-12-24, recorded in the workspace's [2026-12-23-agent-e2-is-the-source-of-truth.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md): "that's a bug. Show me the code".
+Source: DESIGN-2; the author, 2026-12-24: "that's a bug. Show me the code".
 
 Milestone: M8.
 
